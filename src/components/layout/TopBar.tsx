@@ -941,16 +941,15 @@ export const TopBar: React.FC<TopBarProps> = ({
           </button>
         )}
 
-        {/* Hosting Manager Quick Button */}
+        {/* Hosting Manager Quick Button (Icon Only) */}
         {onOpenHostingManager && (
           <button
             id="btn-top-hosting-manager"
             onClick={onOpenHostingManager}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 border border-cyan-500/20 text-xs font-medium transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 border border-cyan-500/20 transition-colors cursor-pointer"
             title="Hosting & Public Deployment Manager (Lightning AI / OAuth)"
           >
             <Cloud className="w-4 h-4 text-cyan-500" />
-            <span className="hidden lg:inline font-mono">Deploy / Host</span>
           </button>
         )}
 
@@ -975,27 +974,6 @@ export const TopBar: React.FC<TopBarProps> = ({
             <Shield className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400" />
             <span className="hidden sm:inline">Admin</span>
           </button>
-        )}
-
-        {/* User Profile & Logout */}
-        {currentUser && (
-          <div className="flex items-center gap-1.5 pl-1.5 border-l border-neutral-200 dark:border-white/10">
-            <div
-              className="w-7 h-7 rounded-full bg-cyan-100 dark:bg-cyan-950 border border-cyan-500/40 text-cyan-800 dark:text-cyan-300 font-bold flex items-center justify-center text-xs"
-              title={`Logged in as ${currentUser.email} (${currentUser.role})`}
-            >
-              {currentUser.name ? currentUser.name[0].toUpperCase() : 'U'}
-            </div>
-            {onLogout && (
-              <button
-                onClick={onLogout}
-                className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
-                title="Log Out of Workspace"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
         )}
       </div>
     </header>
