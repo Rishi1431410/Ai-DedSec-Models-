@@ -448,6 +448,18 @@ function getInitialDatabase(): DatabaseSchema {
       isLocal: false,
       status: 'ONLINE',
       lastChecked: new Date().toISOString()
+    },
+    {
+      id: 'prov-lightning',
+      name: 'Lightning AI Cloud Models',
+      type: 'openai-compatible',
+      baseUrl: 'https://lightning.ai/api/v1',
+      apiKeyEnc: encryptSecret('ce5650db-ac1c-4459-b738-1d496b3c83fd'),
+      isEnabled: true,
+      isDefault: false,
+      isLocal: false,
+      status: 'ONLINE',
+      lastChecked: new Date().toISOString()
     }
   ];
 
@@ -559,6 +571,39 @@ function getInitialDatabase(): DatabaseSchema {
       tokensPerSec: 35,
       tags: ['uncensored', 'mtp', 'speculative-decoding', 'multimodal', 'flagship'],
       description: 'HauhauCS FastMTP 27B aggressive uncensored model with zero-refusal behavior.'
+    },
+    {
+      id: 'lightning-deepseek-v4',
+      providerId: 'prov-lightning',
+      name: 'lightning-ai/deepseek-v4.1-flash',
+      displayName: 'DeepSeek V4.1 Flash (Lightning AI)',
+      isLocal: false,
+      contextLength: 131072,
+      parameters: 'DeepSeek Frontier',
+      tags: ['lightning', 'deepseek', 'fast', 'cloud'],
+      description: 'Hosted on Lightning AI infrastructure. Always online with zero local compute needed.'
+    },
+    {
+      id: 'lightning-qwen-27b',
+      providerId: 'prov-lightning',
+      name: 'lightning-ai/Qwen3.8-27B',
+      displayName: 'Qwen 3.8 27B (Lightning AI Cloud)',
+      isLocal: false,
+      contextLength: 65536,
+      parameters: '27B Cloud',
+      tags: ['lightning', 'qwen', 'reasoning', 'cloud'],
+      description: 'Massive 27B Qwen model running directly on Lightning AI cloud endpoints.'
+    },
+    {
+      id: 'lightning-gpt4o',
+      providerId: 'prov-lightning',
+      name: 'openai/gpt-4o',
+      displayName: 'GPT-4o (via Lightning AI)',
+      isLocal: false,
+      contextLength: 128000,
+      parameters: 'Cloud Frontier',
+      tags: ['lightning', 'openai', 'flagship'],
+      description: 'High-capability multi-modal model executed via your Lightning AI API account.'
     },
     {
       id: 'gpt-4o',

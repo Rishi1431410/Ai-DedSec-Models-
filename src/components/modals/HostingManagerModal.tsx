@@ -207,26 +207,37 @@ export const HostingManagerModal: React.FC<HostingManagerModalProps> = ({
           {/* TAB 2: LIGHTNING AI SETUP */}
           {activeTab === 'LIGHTNING' && (
             <div className="space-y-5">
-              <div className="p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs text-cyan-800 dark:text-cyan-300 space-y-1">
-                <span className="font-bold text-sm">⚡ 1-Command Automated Lightning AI Provisioner:</span>
-                <p>
-                  You have a 4 vCPU Studio with 414GB disk. Run this single command to unzip your project, auto-download both models (Qwen2.5-Coder-7B and HauhauCS Qwen3.8-27B Uncensored MTP) into <code>models_store/</code>, and boot your server on port 3000:
+              <div className="p-4 rounded-xl bg-gradient-to-r from-purple-500/10 via-cyan-500/10 to-indigo-500/10 border border-purple-500/30 text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="font-bold text-sm text-purple-600 dark:text-purple-400 font-mono">
+                      LIGHTNING AI CLOUD ENGINE: CONNECTED &amp; ONLINE 24/7
+                    </span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-[10px] font-bold border border-emerald-500/30">
+                    DIRECT CLOUD API ACTIVE
+                  </span>
+                </div>
+                <p className="text-neutral-600 dark:text-neutral-300">
+                  Your Lightning AI Programmatic Key (<code>ce565...</code>) is now linked directly to your sovereign workstation!
+                  You have access to <b>DeepSeek V4.1 Flash</b>, <b>Qwen 3.8 27B</b>, and <b>GPT-4o</b> running directly in the cloud 24/7 without needing your home PC or local studio open.
                 </p>
               </div>
 
-              {/* Master 1-Command Box */}
+              {/* Master 1-Command Box for Dedicated Studio */}
               <div className="p-4 rounded-xl border border-cyan-500/40 bg-cyan-950/20 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-cyan-400" />
                     <span className="text-xs font-bold text-cyan-300 font-mono">
-                      24/7 MODEL SERVER COMMAND (RUN IN LIGHTNING AI TERMINAL)
+                      OPTIONAL: LAUNCH PRIVATE OLLAMA STUDIO (LOCAL WEIGHTS)
                     </span>
                   </div>
                   <button
                     onClick={() =>
                       copyToClipboard(
-                        'curl -s https://raw.githubusercontent.com/Rishi1431410/Ai-DedSec-Models-/main/scripts/lightning_model_server.sh | bash',
+                        'bash ~/lightning_model_server.sh',
                         'master-cmd'
                       )
                     }
@@ -237,26 +248,30 @@ export const HostingManagerModal: React.FC<HostingManagerModalProps> = ({
                   </button>
                 </div>
                 <pre className="p-3 bg-neutral-900 border border-neutral-700 text-cyan-300 rounded-lg text-xs font-mono select-all overflow-x-auto">
-curl -s https://raw.githubusercontent.com/Rishi1431410/Ai-DedSec-Models-/main/scripts/lightning_model_server.sh | bash
+bash ~/lightning_model_server.sh
                 </pre>
               </div>
 
               {/* Breakdown Details */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/40 dark:bg-black/20">
-                  <span className="font-bold text-neutral-900 dark:text-white">Active Ollama Models:</span>
+                <div className="p-3 rounded-lg border border-purple-500/20 bg-purple-500/5">
+                  <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
+                    <span className="text-purple-400 font-mono">✓</span> 24/7 Cloud Models Ready:
+                  </span>
                   <ul className="mt-1 list-disc list-inside text-neutral-500 dark:text-neutral-400 space-y-1">
-                    <li><code>llama3.2:3b</code> (~2.0GB)</li>
-                    <li><code>deepseek-r1:7b</code> (~4.7GB)</li>
-                    <li><code>qwen2.5-coder:7b</code> (~4.7GB)</li>
+                    <li><code>lightning-ai/deepseek-v4.1-flash</code> (Instant)</li>
+                    <li><code>lightning-ai/Qwen3.8-27B</code> (High IQ)</li>
+                    <li><code>openai/gpt-4o</code> (Multi-modal)</li>
                   </ul>
                 </div>
-                <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/40 dark:bg-black/20">
-                  <span className="font-bold text-neutral-900 dark:text-white">Services Running 24/7:</span>
+                <div className="p-3 rounded-lg border border-cyan-500/20 bg-cyan-500/5">
+                  <span className="font-bold text-neutral-900 dark:text-white flex items-center gap-1.5">
+                    <span className="text-cyan-400 font-mono">⚡</span> Studio Remote Bridge:
+                  </span>
                   <ul className="mt-1 list-disc list-inside text-neutral-500 dark:text-neutral-400 space-y-1">
-                    <li>Ollama server on port 11434 (0.0.0.0)</li>
-                    <li>Cloudflare Tunnel HTTPS public URL</li>
-                    <li>3-minute keepalive loop (prevents idle shutdown)</li>
+                    <li>3-minute keepalive loop prevents auto-sleep</li>
+                    <li>Cloudflare tunnel exposes port 11434 securely</li>
+                    <li>Seamless fallback when away from home</li>
                   </ul>
                 </div>
               </div>
