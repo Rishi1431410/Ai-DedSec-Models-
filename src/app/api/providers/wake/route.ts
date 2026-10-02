@@ -148,21 +148,30 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    const studioUrl = 'https://lightning.ai/rishi143y/default-project/studios/dedsec-ai/code';
+    const studioName = 'DedSec Ai';
+
     let message = modelsOnline
-      ? `Lightning AI is ONLINE — ${modelsCount} models available (${totalLatency}ms)`
-      : 'Lightning AI API is not responding. Check your API key and network connection.';
+      ? `Lightning AI Studio is ONLINE (${totalLatency}ms)`
+      : `Studio 'DedSec Ai' is sleeping. Open ${studioUrl} to start machine.`;
 
     if (warmResult?.warmed) {
-      message += ` • Model warmed (${warmResult.latencyMs}ms)`;
+      message += ` • ${warmResult.model} warmed (${warmResult.latencyMs}ms)`;
     } else if (warmResult?.error) {
-      message += ` • Warm-up: ${warmResult.error}`;
+      if (warmResult.error.includes('401') || warmResult.error.toLowerCase().includes('unauthorized')) {
+        message = `Studio 'DedSec Ai' needs startup or key verification (Status 401: Unauthorized).`;
+      } else {
+        message += ` • Notice: ${warmResult.error}`;
+      }
     }
 
     return NextResponse.json({
       success: modelsOnline,
-      status: modelsOnline ? 'ONLINE' : 'OFFLINE',
+      status: modelsOnline ? 'ONLINE' : 'SLEEPING',
+      studioUrl,
+      studioName,
       modelsCount,
-      availableModels: availableModels.slice(0, 20),
+      availableModels: availableModels.slice(0, 10),
       latencyMs: totalLatency,
       warm: warmResult,
       message
@@ -171,6 +180,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: false,
       status: 'ERROR',
+      studioUrl: 'https://lightning.ai/rishi143y/default-project/studios/dedsec-ai/code',
       message: err instanceof Error ? err.message : 'Wake check failed'
     }, { status: 500 });
   }

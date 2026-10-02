@@ -37,7 +37,46 @@ export async function POST(req: NextRequest) {
     const timeout = setTimeout(() => controller.abort(), 8000);
 
     try {
-      if (providerType === 'gemini' || resolvedBaseUrl?.includes('generativelanguage.googleapis.com')) {
+      if (providerId === 'prov-lightning') {
+        detectedModels.push(
+          {
+            id: 'lightning-qwen-coder',
+            displayName: 'Qwen 2.5 Coder 7B (DedSec Studio)',
+            providerId: 'prov-lightning',
+            providerName: 'Lightning AI Studio (DedSec Ai)',
+            contextLength: 32768,
+            tags: ['lightning', 'qwen', 'code', 'studio'],
+            description: 'Hosted on your Lightning AI Studio (DedSec Ai). High-performance coding and syntax analysis.',
+            isVision: false,
+            isCoding: true,
+            isReasoning: false
+          },
+          {
+            id: 'lightning-qwen-27b',
+            displayName: 'Qwen 3.8 27B Uncensored (DedSec Studio)',
+            providerId: 'prov-lightning',
+            providerName: 'Lightning AI Studio (DedSec Ai)',
+            contextLength: 32768,
+            tags: ['lightning', 'qwen', 'uncensored', 'studio'],
+            description: 'Hosted on your Lightning AI Studio (DedSec Ai). Zero-refusal unrestricted reasoning.',
+            isVision: false,
+            isCoding: false,
+            isReasoning: true
+          },
+          {
+            id: 'lightning-deepseek-v4',
+            displayName: 'DeepSeek V4.1 Flash (DedSec Studio)',
+            providerId: 'prov-lightning',
+            providerName: 'Lightning AI Studio (DedSec Ai)',
+            contextLength: 131072,
+            tags: ['lightning', 'deepseek', 'fast', 'studio'],
+            description: 'Hosted on your Lightning AI Studio (DedSec Ai). Ultra-low latency reasoning and chat.',
+            isVision: false,
+            isCoding: true,
+            isReasoning: true
+          }
+        );
+      } else if (providerType === 'gemini' || resolvedBaseUrl?.includes('generativelanguage.googleapis.com')) {
         // Google Gemini Models API
         const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${resolvedKey}`;
         const res = await fetch(url, { signal: controller.signal });

@@ -1960,18 +1960,31 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                                       <span>{syncStatus[p.id]?.syncing ? 'Syncing...' : 'Sync Models'}</span>
                                     </button>
 
-                                    {/* Wake / Health Check Button — only for Lightning AI provider */}
+                                    {/* Wake / Health Check Button & Studio Link — for Lightning AI provider */}
                                     {p.id === 'prov-lightning' && (
-                                      <button
-                                        type="button"
-                                        onClick={() => handleWakeProvider(p)}
-                                        disabled={wakeStatus[p.id]?.waking}
-                                        className="px-3 py-1.5 rounded-xl border border-purple-300 dark:border-purple-800 bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-purple-950/40 dark:to-cyan-950/40 hover:from-purple-100 hover:to-cyan-100 dark:hover:from-purple-900/60 dark:hover:to-cyan-900/60 text-xs font-semibold text-purple-800 dark:text-purple-300 transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                                        title="Wake Lightning AI — ping the API and warm up models"
-                                      >
-                                        <Zap className={`w-3 h-3 ${wakeStatus[p.id]?.waking ? 'animate-pulse text-purple-600' : ''}`} />
-                                        <span>{wakeStatus[p.id]?.waking ? 'Waking...' : '⚡ Wake Studio'}</span>
-                                      </button>
+                                      <>
+                                        <button
+                                          type="button"
+                                          onClick={() => handleWakeProvider(p)}
+                                          disabled={wakeStatus[p.id]?.waking}
+                                          className="px-3 py-1.5 rounded-xl border border-purple-300 dark:border-purple-800 bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-purple-950/40 dark:to-cyan-950/40 hover:from-purple-100 hover:to-cyan-100 dark:hover:from-purple-900/60 dark:hover:to-cyan-900/60 text-xs font-semibold text-purple-800 dark:text-purple-300 transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                                          title="Check DedSec Studio health and wake status"
+                                        >
+                                          <Zap className={`w-3 h-3 ${wakeStatus[p.id]?.waking ? 'animate-pulse text-purple-600' : ''}`} />
+                                          <span>{wakeStatus[p.id]?.waking ? 'Checking...' : '⚡ Wake Studio'}</span>
+                                        </button>
+
+                                        <a
+                                          href="https://lightning.ai/rishi143y/default-project/studios/dedsec-ai/code"
+                                          target="_blank"
+                                          rel="noreferrer"
+                                          className="px-2.5 py-1.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-xs font-medium text-neutral-800 dark:text-neutral-200 transition-colors flex items-center gap-1"
+                                          title="Open DedSec Ai studio in Lightning AI"
+                                        >
+                                          <ExternalLink className="w-3 h-3 text-purple-500" />
+                                          <span>Open Studio</span>
+                                        </a>
+                                      </>
                                     )}
                                   </div>
 

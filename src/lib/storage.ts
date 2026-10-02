@@ -201,85 +201,41 @@ function ensureDb(): DatabaseSchema {
         needsWrite = true;
       }
 
-      // Ensure Lightning AI models exist in models list
+      // Ensure Lightning AI DedSec Studio models exist in models list
       if (Array.isArray(parsed.models)) {
         const lightningModels: ModelRecord[] = [
           {
-            id: 'lightning-deepseek-v4',
+            id: 'lightning-qwen-coder',
             providerId: 'prov-lightning',
-            name: 'lightning-ai/deepseek-v4.1-flash',
-            displayName: 'DeepSeek V4.1 Flash (Lightning AI)',
+            name: 'qwen2.5-coder:7b',
+            displayName: 'Qwen 2.5 Coder 7B (DedSec Studio)',
             isLocal: false,
-            contextLength: 131072,
-            parameters: 'DeepSeek Frontier',
-            tags: ['lightning', 'deepseek', 'fast', 'cloud', '24/7'],
-            description: 'Hosted on Lightning AI infrastructure. Always online with zero local compute needed.'
+            contextLength: 32768,
+            parameters: '7B Code',
+            tags: ['lightning', 'qwen', 'code', 'studio'],
+            description: 'Hosted on your Lightning AI Studio (DedSec Ai). High-performance coding and syntax analysis.'
           },
           {
             id: 'lightning-qwen-27b',
             providerId: 'prov-lightning',
-            name: 'lightning-ai/Qwen3.8-27B',
-            displayName: 'Qwen 3.8 27B (Lightning AI Cloud)',
+            name: 'qwen3.8-27b-uncensored',
+            displayName: 'Qwen 3.8 27B Uncensored (DedSec Studio)',
             isLocal: false,
-            contextLength: 65536,
-            parameters: '27B Cloud',
-            tags: ['lightning', 'qwen', 'reasoning', 'cloud', '24/7'],
-            description: 'Massive 27B Qwen model running directly on Lightning AI cloud endpoints 24/7.'
+            contextLength: 32768,
+            parameters: '27B Studio',
+            tags: ['lightning', 'qwen', 'uncensored', 'studio'],
+            description: 'Hosted on your Lightning AI Studio (DedSec Ai). Zero-refusal unrestricted reasoning.'
           },
           {
-            id: 'lightning-gpt4o',
+            id: 'lightning-deepseek-v4',
             providerId: 'prov-lightning',
-            name: 'openai/gpt-4o',
-            displayName: 'GPT-4o (via Lightning AI)',
-            isLocal: false,
-            contextLength: 128000,
-            parameters: 'Cloud Frontier',
-            tags: ['lightning', 'openai', 'flagship', '24/7', 'vision'],
-            description: 'High-capability multi-modal model executed via your Lightning AI API account.'
-          },
-          {
-            id: 'lightning-gemma4-31b',
-            providerId: 'prov-lightning',
-            name: 'lightning-ai/gemma-4-31B-it',
-            displayName: 'Gemma 4 31B IT (Lightning AI)',
+            name: 'deepseek-v4.1-flash',
+            displayName: 'DeepSeek V4.1 Flash (DedSec Studio)',
             isLocal: false,
             contextLength: 131072,
-            parameters: '31B Cloud',
-            tags: ['lightning', 'google', 'gemma', 'cloud', '24/7'],
-            description: 'Google Gemma 4 31B instruction-tuned model. High quality open-weight model hosted on Lightning AI.'
-          },
-          {
-            id: 'lightning-glm53',
-            providerId: 'prov-lightning',
-            name: 'lightning-ai/glm-5.3',
-            displayName: 'GLM 5.3 (Lightning AI)',
-            isLocal: false,
-            contextLength: 131072,
-            parameters: 'GLM Frontier',
-            tags: ['lightning', 'glm', 'reasoning', 'cloud', '24/7'],
-            description: 'GLM 5.3 frontier model — strong reasoning and multilingual performance via Lightning AI.'
-          },
-          {
-            id: 'lightning-glm53-flash',
-            providerId: 'prov-lightning',
-            name: 'lightning-ai/glm-5.3-flash',
-            displayName: 'GLM 5.3 Flash (Lightning AI)',
-            isLocal: false,
-            contextLength: 131072,
-            parameters: 'GLM Fast',
-            tags: ['lightning', 'glm', 'fast', 'cloud', '24/7'],
-            description: 'GLM 5.3 Flash — optimized for speed. Faster variant of the GLM 5.3 model.'
-          },
-          {
-            id: 'lightning-mimo-pro',
-            providerId: 'prov-lightning',
-            name: 'lightning-ai/mimo-v2.6-pro',
-            displayName: 'MIMO v2.6 Pro (Lightning AI)',
-            isLocal: false,
-            contextLength: 65536,
-            parameters: 'MIMO Pro',
-            tags: ['lightning', 'mimo', 'cloud', '24/7'],
-            description: 'MIMO v2.6 Pro multimodal model hosted on Lightning AI cloud.'
+            parameters: 'DeepSeek Studio',
+            tags: ['lightning', 'deepseek', 'fast', 'studio'],
+            description: 'Hosted on your Lightning AI Studio (DedSec Ai). Ultra-low latency reasoning and chat.'
           }
         ];
 
@@ -731,81 +687,37 @@ function getInitialDatabase(): DatabaseSchema {
       description: 'HauhauCS FastMTP 27B aggressive uncensored model with zero-refusal behavior.'
     },
     {
-      id: 'lightning-deepseek-v4',
+      id: 'lightning-qwen-coder',
       providerId: 'prov-lightning',
-      name: 'lightning-ai/deepseek-v4.1-flash',
-      displayName: 'DeepSeek V4.1 Flash (Lightning AI)',
+      name: 'qwen2.5-coder:7b',
+      displayName: 'Qwen 2.5 Coder 7B (DedSec Studio)',
       isLocal: false,
-      contextLength: 131072,
-      parameters: 'DeepSeek Frontier',
-      tags: ['lightning', 'deepseek', 'fast', 'cloud', '24/7'],
-      description: 'Hosted on Lightning AI infrastructure. Always online with zero local compute needed.'
+      contextLength: 32768,
+      parameters: '7B Code',
+      tags: ['lightning', 'qwen', 'code', 'studio'],
+      description: 'Hosted on your Lightning AI Studio (DedSec Ai). High-performance coding and syntax analysis.'
     },
     {
       id: 'lightning-qwen-27b',
       providerId: 'prov-lightning',
-      name: 'lightning-ai/Qwen3.8-27B',
-      displayName: 'Qwen 3.8 27B (Lightning AI Cloud)',
+      name: 'qwen3.8-27b-uncensored',
+      displayName: 'Qwen 3.8 27B Uncensored (DedSec Studio)',
       isLocal: false,
-      contextLength: 65536,
-      parameters: '27B Cloud',
-      tags: ['lightning', 'qwen', 'reasoning', 'cloud', '24/7'],
-      description: 'Massive 27B Qwen model running directly on Lightning AI cloud endpoints 24/7.'
+      contextLength: 32768,
+      parameters: '27B Studio',
+      tags: ['lightning', 'qwen', 'uncensored', 'studio'],
+      description: 'Hosted on your Lightning AI Studio (DedSec Ai). Zero-refusal unrestricted reasoning.'
     },
     {
-      id: 'lightning-gpt4o',
+      id: 'lightning-deepseek-v4',
       providerId: 'prov-lightning',
-      name: 'openai/gpt-4o',
-      displayName: 'GPT-4o (via Lightning AI)',
-      isLocal: false,
-      contextLength: 128000,
-      parameters: 'Cloud Frontier',
-      tags: ['lightning', 'openai', 'flagship', '24/7', 'vision'],
-      description: 'High-capability multi-modal model executed via your Lightning AI API account.'
-    },
-    {
-      id: 'lightning-gemma4-31b',
-      providerId: 'prov-lightning',
-      name: 'lightning-ai/gemma-4-31B-it',
-      displayName: 'Gemma 4 31B IT (Lightning AI)',
+      name: 'deepseek-v4.1-flash',
+      displayName: 'DeepSeek V4.1 Flash (DedSec Studio)',
       isLocal: false,
       contextLength: 131072,
-      parameters: '31B Cloud',
-      tags: ['lightning', 'google', 'gemma', 'cloud', '24/7'],
-      description: 'Google Gemma 4 31B instruction-tuned model hosted on Lightning AI.'
-    },
-    {
-      id: 'lightning-glm53',
-      providerId: 'prov-lightning',
-      name: 'lightning-ai/glm-5.3',
-      displayName: 'GLM 5.3 (Lightning AI)',
-      isLocal: false,
-      contextLength: 131072,
-      parameters: 'GLM Frontier',
-      tags: ['lightning', 'glm', 'reasoning', 'cloud', '24/7'],
-      description: 'GLM 5.3 frontier model — strong reasoning and multilingual performance via Lightning AI.'
-    },
-    {
-      id: 'lightning-glm53-flash',
-      providerId: 'prov-lightning',
-      name: 'lightning-ai/glm-5.3-flash',
-      displayName: 'GLM 5.3 Flash (Lightning AI)',
-      isLocal: false,
-      contextLength: 131072,
-      parameters: 'GLM Fast',
-      tags: ['lightning', 'glm', 'fast', 'cloud', '24/7'],
-      description: 'GLM 5.3 Flash — optimized for speed via Lightning AI.'
-    },
-    {
-      id: 'lightning-mimo-pro',
-      providerId: 'prov-lightning',
-      name: 'lightning-ai/mimo-v2.6-pro',
-      displayName: 'MIMO v2.6 Pro (Lightning AI)',
-      isLocal: false,
-      contextLength: 65536,
-      parameters: 'MIMO Pro',
-      tags: ['lightning', 'mimo', 'cloud', '24/7'],
-      description: 'MIMO v2.6 Pro multimodal model hosted on Lightning AI cloud.'
+      parameters: 'DeepSeek Studio',
+      tags: ['lightning', 'deepseek', 'fast', 'studio'],
+      description: 'Hosted on your Lightning AI Studio (DedSec Ai). Ultra-low latency reasoning and chat.'
     },
     {
       id: 'gpt-4o',

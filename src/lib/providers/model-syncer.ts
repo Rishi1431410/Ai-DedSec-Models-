@@ -37,7 +37,56 @@ export async function syncProviderModels(
   const synced: ModelRecord[] = [];
 
   try {
-    if (provider.type === 'ollama') {
+    if (provider.id === 'prov-lightning') {
+      const studioModels: ModelRecord[] = [
+        {
+          id: 'lightning-qwen-coder',
+          name: 'qwen2.5-coder:7b',
+          displayName: 'Qwen 2.5 Coder 7B (DedSec Studio)',
+          providerId: provider.id,
+          providerName: provider.name,
+          userId: userId || undefined,
+          isLocal: false,
+          contextLength: 32768,
+          parameters: '7B Code',
+          description: 'Hosted on your Lightning AI Studio (DedSec Ai). High-performance coding and syntax analysis.',
+          supportsVision: false,
+          isAvailable: true,
+          tags: [provider.name, 'qwen', 'code', 'studio']
+        },
+        {
+          id: 'lightning-qwen-27b',
+          name: 'qwen3.8-27b-uncensored',
+          displayName: 'Qwen 3.8 27B Uncensored (DedSec Studio)',
+          providerId: provider.id,
+          providerName: provider.name,
+          userId: userId || undefined,
+          isLocal: false,
+          contextLength: 32768,
+          parameters: '27B Studio',
+          description: 'Hosted on your Lightning AI Studio (DedSec Ai). Zero-refusal unrestricted reasoning.',
+          supportsVision: false,
+          isAvailable: true,
+          tags: [provider.name, 'qwen', 'uncensored', 'studio']
+        },
+        {
+          id: 'lightning-deepseek-v4',
+          name: 'deepseek-v4.1-flash',
+          displayName: 'DeepSeek V4.1 Flash (DedSec Studio)',
+          providerId: provider.id,
+          providerName: provider.name,
+          userId: userId || undefined,
+          isLocal: false,
+          contextLength: 131072,
+          parameters: 'DeepSeek Studio',
+          description: 'Hosted on your Lightning AI Studio (DedSec Ai). Ultra-low latency reasoning and chat.',
+          supportsVision: false,
+          isAvailable: true,
+          tags: [provider.name, 'deepseek', 'fast', 'studio']
+        }
+      ];
+      synced.push(...studioModels);
+    } else if (provider.type === 'ollama') {
       const ollama = new OllamaAdapter(provider.baseUrl);
       const list = await ollama.listModels();
       for (const m of list) {

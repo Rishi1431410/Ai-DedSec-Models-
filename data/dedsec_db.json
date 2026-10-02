@@ -130,7 +130,7 @@
                       },
                       {
                           "id":  "prov-lightning",
-                          "name":  "Lightning AI Cloud Models",
+                          "name":  "Lightning AI Studio (DedSec Ai)",
                           "type":  "openai-compatible",
                           "baseUrl":  "https://lightning.ai/api/v1",
                           "apiKeyEnc":  "f2f665ae34ae5d639d5ff6fe:4ef241a1ecef869db9a05ef96c490163:5ba26200aa2a740504021769ad5b2e77b8e2097146e253eeac8f9bbf8948ea1c7f8ae42c",
@@ -138,7 +138,7 @@
                           "isDefault":  false,
                           "isLocal":  false,
                           "status":  "ONLINE",
-                          "lastChecked":  "2026-10-02T18:50:54.639Z"
+                          "lastChecked":  "2026-10-02T19:05:16.907Z"
                       }
                   ],
     "models":  [
@@ -1071,23 +1071,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "openai/gpt-6-astra",
-                       "name":  "openai/gpt-6-astra",
-                       "displayName":  "gpt-6-astra",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1050000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "openai/gpt-6-astra:batch",
@@ -2274,23 +2257,6 @@
                                 ]
                    },
                    {
-                       "id":  "openai/gpt-5.6-luna",
-                       "name":  "openai/gpt-5.6-luna",
-                       "displayName":  "GPT 5.6 Luna",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1050000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "openai/gpt-5.6-luna:batch",
                        "name":  "openai/gpt-5.6-luna:batch",
                        "displayName":  "OpenAI: GPT-5.6 Luna (batch)",
@@ -2339,23 +2305,6 @@
                                 ]
                    },
                    {
-                       "id":  "openai/gpt-5.6-terra",
-                       "name":  "openai/gpt-5.6-terra",
-                       "displayName":  "GPT 5.6 Terra",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1050000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "openai/gpt-5.6-terra:batch",
                        "name":  "openai/gpt-5.6-terra:batch",
                        "displayName":  "OpenAI: GPT-5.6 Terra (batch)",
@@ -2402,23 +2351,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "openai/gpt-5.6-sol",
-                       "name":  "openai/gpt-5.6-sol",
-                       "displayName":  "GPT 5.6 Sol",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1050000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "openai/gpt-5.6-sol:batch",
@@ -2741,23 +2673,6 @@
                                 ]
                    },
                    {
-                       "id":  "anthropic/claude-fable-5",
-                       "name":  "anthropic/claude-fable-5",
-                       "displayName":  "Roleway",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1048576,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "anthropic/claude-fable-5:batch",
                        "name":  "anthropic/claude-fable-5:batch",
                        "displayName":  "Anthropic: Claude Fable 5 (batch)",
@@ -2964,24 +2879,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "google/gemini-3.5-flash",
-                       "name":  "google/gemini-3.5-flash",
-                       "displayName":  "Gemini 3.5 Flash",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1048576,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  true,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud",
-                                    "vision"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "google/gemini-3.5-flash:batch",
@@ -4088,24 +3985,6 @@
                                 ]
                    },
                    {
-                       "id":  "google/gemini-3.1-flash-lite-preview",
-                       "name":  "google/gemini-3.1-flash-lite-preview",
-                       "displayName":  "gemini-3.1-flash-lite-preview",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1048576,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  true,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud",
-                                    "vision"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "bytedance-seed/seed-2.0-mini",
                        "name":  "bytedance-seed/seed-2.0-mini",
                        "displayName":  "ByteDance Seed: Seed-2.0-Mini",
@@ -4248,24 +4127,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "google/gemini-3.1-pro-preview",
-                       "name":  "google/gemini-3.1-pro-preview",
-                       "displayName":  "Gemini 3.1 Pro",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1048576,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud",
-                                    "vision"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "google/gemini-3.1-pro-preview:batch",
@@ -4666,24 +4527,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "google/gemini-3-flash-preview",
-                       "name":  "google/gemini-3-flash-preview",
-                       "displayName":  "Gemini 3 Flash",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1048576,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  true,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud",
-                                    "vision"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "google/gemini-3-flash-preview:batch",
@@ -5726,23 +5569,6 @@
                                 ]
                    },
                    {
-                       "id":  "openai/gpt-5",
-                       "name":  "openai/gpt-5",
-                       "displayName":  "GPT 5",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  400000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "openai/gpt-5:batch",
                        "name":  "openai/gpt-5:batch",
                        "displayName":  "OpenAI: GPT-5 (batch)",
@@ -5759,23 +5585,6 @@
                                 ]
                    },
                    {
-                       "id":  "openai/gpt-5-mini",
-                       "name":  "openai/gpt-5-mini",
-                       "displayName":  "GPT 5 mini",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  400000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "openai/gpt-5-mini:batch",
                        "name":  "openai/gpt-5-mini:batch",
                        "displayName":  "OpenAI: GPT-5 Mini (batch)",
@@ -5790,23 +5599,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "openai/gpt-5-nano",
-                       "name":  "openai/gpt-5-nano",
-                       "displayName":  "GPT 5 nano",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  400000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "openai/gpt-5-nano:batch",
@@ -6225,24 +6017,6 @@
                                 ]
                    },
                    {
-                       "id":  "google/gemini-2.5-flash",
-                       "name":  "google/gemini-2.5-flash",
-                       "displayName":  "Gemini 2.5 Flash",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1048576,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  true,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud",
-                                    "vision"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "google/gemini-2.5-flash:batch",
                        "name":  "google/gemini-2.5-flash:batch",
                        "displayName":  "Google: Gemini 2.5 Flash (batch)",
@@ -6257,24 +6031,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "google/gemini-2.5-pro",
-                       "name":  "google/gemini-2.5-pro",
-                       "displayName":  "Gemini 2.5 Pro",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1048576,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud",
-                                    "vision"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "google/gemini-2.5-pro:batch",
@@ -6517,24 +6273,6 @@
                                 ]
                    },
                    {
-                       "id":  "openai/o3",
-                       "name":  "openai/o3",
-                       "displayName":  "o3",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  200000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud",
-                                    "reasoning"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "openai/o3:batch",
                        "name":  "openai/o3:batch",
                        "displayName":  "OpenAI: o3 (batch)",
@@ -6581,23 +6319,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "openai/gpt-4.1",
-                       "name":  "openai/gpt-4.1",
-                       "displayName":  "GPT 4.1",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  1047576,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "openai/gpt-4.1:batch",
@@ -6982,24 +6703,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "openai/o3-mini",
-                       "name":  "openai/o3-mini",
-                       "displayName":  "o3 mini",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  200000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud",
-                                    "reasoning"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "openai/o3-mini:batch",
@@ -7610,25 +7313,6 @@
                                 ]
                    },
                    {
-                       "id":  "openai/gpt-4o",
-                       "name":  "openai/gpt-4o",
-                       "displayName":  "GPT 4o",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  128000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud",
-                                    "vision",
-                                    "coding"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "openai/gpt-4o-2024-05-13",
                        "name":  "openai/gpt-4o-2024-05-13",
                        "displayName":  "OpenAI: GPT-4o (2024-05-13)",
@@ -7693,23 +7377,6 @@
                                 ]
                    },
                    {
-                       "id":  "openai/gpt-4-turbo",
-                       "name":  "openai/gpt-4-turbo",
-                       "displayName":  "GPT 4 turbo",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  128000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "openai/gpt-4-turbo:batch",
                        "name":  "openai/gpt-4-turbo:batch",
                        "displayName":  "OpenAI: GPT-4 Turbo (batch)",
@@ -7772,23 +7439,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "openai/gpt-4-turbo-preview",
-                       "name":  "openai/gpt-4-turbo-preview",
-                       "displayName":  "LitLogger helper",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  128000,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "openrouter/auto",
@@ -7887,23 +7537,6 @@
                                 ]
                    },
                    {
-                       "id":  "openai/gpt-3.5-turbo",
-                       "name":  "openai/gpt-3.5-turbo",
-                       "displayName":  "GPT 3.5 turbo",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  16385,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
-                   },
-                   {
                        "id":  "openai/gpt-3.5-turbo:batch",
                        "name":  "openai/gpt-3.5-turbo:batch",
                        "displayName":  "OpenAI: GPT-3.5 Turbo (batch)",
@@ -7918,23 +7551,6 @@
                        "tags":  [
                                     "open router"
                                 ]
-                   },
-                   {
-                       "id":  "openai/gpt-4",
-                       "name":  "openai/gpt-4",
-                       "displayName":  "GPT 4",
-                       "providerId":  "prov-lightning",
-                       "providerName":  "open router",
-                       "isLocal":  false,
-                       "contextLength":  8192,
-                       "parameters":  "Cloud API",
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "supportsVision":  false,
-                       "isAvailable":  true,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "isLoaded":  true
                    },
                    {
                        "id":  "canopylabs/orpheus-arabic-saudi",
@@ -8829,319 +8445,58 @@
                        "description":  "HauhauCS FastMTP 27B aggressive uncensored model with zero-refusal behavior."
                    },
                    {
-                       "id":  "lightning-deepseek-v4",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/deepseek-v4.1-flash",
-                       "displayName":  "DeepSeek V4.1 Flash (Lightning AI)",
                        "isLocal":  false,
+                       "id":  "lightning-qwen-coder",
+                       "displayName":  "Qwen 2.5 Coder 7B (DedSec Studio)",
+                       "isAvailable":  true,
+                       "parameters":  "7B Code",
+                       "contextLength":  32768,
+                       "isLoaded":  true,
+                       "name":  "qwen2.5-coder:7b",
+                       "tags":  [
+                                    "lightning",
+                                    "qwen",
+                                    "code",
+                                    "studio"
+                                ],
+                       "description":  "Hosted on your Lightning AI Studio (DedSec Ai). High-performance coding and syntax analysis.",
+                       "providerId":  "prov-lightning"
+                   },
+                   {
+                       "isLocal":  false,
+                       "id":  "lightning-qwen-27b",
+                       "displayName":  "Qwen 3.8 27B Uncensored (DedSec Studio)",
+                       "isAvailable":  true,
+                       "parameters":  "27B Studio",
+                       "contextLength":  32768,
+                       "isLoaded":  true,
+                       "name":  "qwen3.8-27b-uncensored",
+                       "tags":  [
+                                    "lightning",
+                                    "qwen",
+                                    "uncensored",
+                                    "studio"
+                                ],
+                       "description":  "Hosted on your Lightning AI Studio (DedSec Ai). Zero-refusal unrestricted reasoning.",
+                       "providerId":  "prov-lightning"
+                   },
+                   {
+                       "isLocal":  false,
+                       "id":  "lightning-deepseek-v4",
+                       "displayName":  "DeepSeek V4.1 Flash (DedSec Studio)",
+                       "isAvailable":  true,
+                       "parameters":  "DeepSeek Studio",
                        "contextLength":  131072,
-                       "parameters":  "DeepSeek Frontier",
+                       "isLoaded":  true,
+                       "name":  "deepseek-v4.1-flash",
                        "tags":  [
                                     "lightning",
                                     "deepseek",
                                     "fast",
-                                    "cloud",
-                                    "24/7"
+                                    "studio"
                                 ],
-                       "description":  "Hosted on Lightning AI infrastructure. Always online with zero local compute needed."
-                   },
-                   {
-                       "id":  "lightning-qwen-27b",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/Qwen3.8-27B",
-                       "displayName":  "Qwen 3.8 27B (Lightning AI Cloud)",
-                       "isLocal":  false,
-                       "contextLength":  65536,
-                       "parameters":  "27B Cloud",
-                       "tags":  [
-                                    "lightning",
-                                    "qwen",
-                                    "reasoning",
-                                    "cloud",
-                                    "24/7"
-                                ],
-                       "description":  "Massive 27B Qwen model running directly on Lightning AI cloud endpoints 24/7."
-                   },
-                   {
-                       "id":  "lightning-gpt4o",
-                       "providerId":  "prov-lightning",
-                       "name":  "openai/gpt-4o",
-                       "displayName":  "GPT-4o (via Lightning AI)",
-                       "isLocal":  false,
-                       "contextLength":  128000,
-                       "parameters":  "Cloud Frontier",
-                       "tags":  [
-                                    "lightning",
-                                    "openai",
-                                    "flagship",
-                                    "24/7",
-                                    "vision"
-                                ],
-                       "description":  "High-capability multi-modal model executed via your Lightning AI API account."
-                   },
-                   {
-                       "id":  "lightning-gemma4-31b",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/gemma-4-31B-it",
-                       "displayName":  "Gemma 4 31B IT (Lightning AI)",
-                       "isLocal":  false,
-                       "contextLength":  131072,
-                       "parameters":  "31B Cloud",
-                       "tags":  [
-                                    "lightning",
-                                    "google",
-                                    "gemma",
-                                    "cloud",
-                                    "24/7"
-                                ],
-                       "description":  "Google Gemma 4 31B instruction-tuned model. High quality open-weight model hosted on Lightning AI."
-                   },
-                   {
-                       "id":  "lightning-glm53",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/glm-5.3",
-                       "displayName":  "GLM 5.3 (Lightning AI)",
-                       "isLocal":  false,
-                       "contextLength":  131072,
-                       "parameters":  "GLM Frontier",
-                       "tags":  [
-                                    "lightning",
-                                    "glm",
-                                    "reasoning",
-                                    "cloud",
-                                    "24/7"
-                                ],
-                       "description":  "GLM 5.3 frontier model — strong reasoning and multilingual performance via Lightning AI."
-                   },
-                   {
-                       "id":  "lightning-glm53-flash",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/glm-5.3-flash",
-                       "displayName":  "GLM 5.3 Flash (Lightning AI)",
-                       "isLocal":  false,
-                       "contextLength":  131072,
-                       "parameters":  "GLM Fast",
-                       "tags":  [
-                                    "lightning",
-                                    "glm",
-                                    "fast",
-                                    "cloud",
-                                    "24/7"
-                                ],
-                       "description":  "GLM 5.3 Flash — optimized for speed. Faster variant of the GLM 5.3 model."
-                   },
-                   {
-                       "id":  "lightning-mimo-pro",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/mimo-v2.6-pro",
-                       "displayName":  "MIMO v2.6 Pro (Lightning AI)",
-                       "isLocal":  false,
-                       "contextLength":  65536,
-                       "parameters":  "MIMO Pro",
-                       "tags":  [
-                                    "lightning",
-                                    "mimo",
-                                    "cloud",
-                                    "24/7"
-                                ],
-                       "description":  "MIMO v2.6 Pro multimodal model hosted on Lightning AI cloud."
-                   },
-                   {
-                       "id":  "google/gemini-2.5-flash-lite-preview-06-17",
-                       "providerId":  "prov-lightning",
-                       "name":  "google/gemini-2.5-flash-lite-preview-06-17",
-                       "displayName":  "Gemini 2.5 Flash Lite",
-                       "isLocal":  false,
-                       "contextLength":  1048576,
-                       "tags":  [
-                                    "cloud",
-                                    "vision"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "anthropic/claude-opus-4-8",
-                       "providerId":  "prov-lightning",
-                       "name":  "anthropic/claude-opus-4-8",
-                       "displayName":  "Ovarix IA Assistant",
-                       "isLocal":  false,
-                       "contextLength":  1048576,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "lightning-ai/deepseek-v4.1-flash",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/deepseek-v4.1-flash",
-                       "displayName":  "deepseek-v4.1-flash",
-                       "isLocal":  false,
-                       "contextLength":  1048576,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "lightning-ai/gemma-4-31B-it",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/gemma-4-31B-it",
-                       "displayName":  "gemma-4-31B-it",
-                       "isLocal":  false,
-                       "contextLength":  131072,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "lightning-ai/glm-5.3",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/glm-5.3",
-                       "displayName":  "glm-5.3",
-                       "isLocal":  false,
-                       "contextLength":  131072,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "lightning-ai/glm-5.3-flash",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/glm-5.3-flash",
-                       "displayName":  "glm-5.3-flash",
-                       "isLocal":  false,
-                       "contextLength":  253952,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "lightning-ai/mimo-v2.6-pro",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/mimo-v2.6-pro",
-                       "displayName":  "mimo-v2.6-pro",
-                       "isLocal":  false,
-                       "contextLength":  262144,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "lightning-ai/Qwen3.8-27B",
-                       "providerId":  "prov-lightning",
-                       "name":  "lightning-ai/Qwen3.8-27B",
-                       "displayName":  "Qwen3.8-27B",
-                       "isLocal":  false,
-                       "contextLength":  262144,
-                       "tags":  [
-                                    "cloud",
-                                    "coding"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "openai/gpt-5.2-2025-12-11",
-                       "providerId":  "prov-lightning",
-                       "name":  "openai/gpt-5.2-2025-12-11",
-                       "displayName":  "GPT 5.2",
-                       "isLocal":  false,
-                       "contextLength":  400000,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "openai/gpt-5.4-2026-03-05",
-                       "providerId":  "prov-lightning",
-                       "name":  "openai/gpt-5.4-2026-03-05",
-                       "displayName":  "GPT 5.4",
-                       "isLocal":  false,
-                       "contextLength":  1050000,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "openai/gpt-5.4-mini-2026-03-17",
-                       "providerId":  "prov-lightning",
-                       "name":  "openai/gpt-5.4-mini-2026-03-17",
-                       "displayName":  "GPT 5.4 mini",
-                       "isLocal":  false,
-                       "contextLength":  400000,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "openai/gpt-5.4-nano-2026-03-17",
-                       "providerId":  "prov-lightning",
-                       "name":  "openai/gpt-5.4-nano-2026-03-17",
-                       "displayName":  "GPT 5.4 nano",
-                       "isLocal":  false,
-                       "contextLength":  400000,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "openai/gpt-5.5-2026-04-23",
-                       "providerId":  "prov-lightning",
-                       "name":  "openai/gpt-5.5-2026-04-23",
-                       "displayName":  "GPT 5.5",
-                       "isLocal":  false,
-                       "contextLength":  1050000,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "openai/gpt-6-sol",
-                       "providerId":  "prov-lightning",
-                       "name":  "openai/gpt-6-sol",
-                       "displayName":  "gpt-6-sol",
-                       "isLocal":  false,
-                       "contextLength":  1050000,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
-                   },
-                   {
-                       "id":  "openai/gpt-6.1-sol",
-                       "providerId":  "prov-lightning",
-                       "name":  "openai/gpt-6.1-sol",
-                       "displayName":  "gpt-6.1-sol",
-                       "isLocal":  false,
-                       "contextLength":  1050000,
-                       "tags":  [
-                                    "cloud"
-                                ],
-                       "description":  "Auto-detected via API key on 10/3/2026",
-                       "isLoaded":  true
+                       "description":  "Hosted on your Lightning AI Studio (DedSec Ai). Ultra-low latency reasoning and chat.",
+                       "providerId":  "prov-lightning"
                    }
                ],
     "usage":  [
@@ -15454,6 +14809,53 @@
                            "updatedAt":  "2026-10-02T19:02:45.502Z",
                            "preferredModel":  "gemini-3.6-flash",
                            "preferredProvider":  "prov-gemini"
+                       },
+                       {
+                           "id":  "task-1790968595632-r7dk",
+                           "conversationId":  "test-conv-studio-test",
+                           "objective":  "General Conversation",
+                           "currentGoal":  "General Conversation",
+                           "plan":  [
+
+                                    ],
+                           "completedWork":  [
+
+                                             ],
+                           "pendingWork":  [
+
+                                           ],
+                           "decisions":  [
+
+                                         ],
+                           "constraints":  [
+                                               "Preserve existing working interfaces",
+                                               "Produce production-grade code without placeholders"
+                                           ],
+                           "activeSkills":  [
+                                                "azure-ai-language-conversations-py",
+                                                "conversation-memory"
+                                            ],
+                           "activeTools":  [
+                                               "workspace_files",
+                                               "terminal_runner",
+                                               "code_sandbox",
+                                               "code_analysis",
+                                               "web_search",
+                                               "git_explorer",
+                                               "memory_recall"
+                                           ],
+                           "artifacts":  [
+
+                                         ],
+                           "importantToolResults":  [
+
+                                                    ],
+                           "errors":  [
+
+                                      ],
+                           "updatedAt":  "2026-10-02T19:16:36.110Z",
+                           "preferredModel":  "lightning-qwen-27b",
+                           "preferredProvider":  "prov-lightning"
                        }
                    ],
     "runs":  [
@@ -16334,6 +15736,25 @@
                      "costEstimate":  0.001675,
                      "latencyMs":  7130,
                      "completedAt":  "2026-10-02T19:02:45.516Z"
+                 },
+                 {
+                     "id":  "run-1790968595609-iuno",
+                     "conversationId":  "test-conv-studio-test",
+                     "selectedModelId":  "lightning-qwen-27b",
+                     "resolvedModelId":  "lightning-qwen-27b",
+                     "selectedMode":  "manual",
+                     "provider":  "Lightning AI Studio (DedSec Ai)",
+                     "status":  "completed",
+                     "attemptNumber":  1,
+                     "startedAt":  "2026-10-02T19:16:35.609Z",
+                     "tokenUsage":  {
+                                        "inputTokens":  1388,
+                                        "outputTokens":  0,
+                                        "totalTokens":  1388
+                                    },
+                     "costEstimate":  0.001388,
+                     "latencyMs":  514,
+                     "completedAt":  "2026-10-02T19:16:36.124Z"
                  }
              ],
     "toolExecutions":  [
