@@ -32,7 +32,7 @@
 *.gguf
 models_store/
 dist-native/
-tools/
+/tools/
 rootkey.csv
 SE keys.txt
 *.zip
