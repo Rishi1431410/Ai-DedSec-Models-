@@ -132,8 +132,14 @@ export class AuthService {
 
     db.addOrUpdateUser(newUser);
 
-    // Create session
-    const token = crypto.randomBytes(32).toString('hex');
+    // Create session (use encrypted stateless token so it survives serverless cold starts)
+    const token = createSessionToken({
+      userId: newUser.id,
+      userEmail: newUser.email,
+      role: newUser.role,
+      iat: now.getTime(),
+      exp: now.getTime() + 30 * 24 * 60 * 60 * 1000
+    });
     const expiresAt = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
 
     const session: AuthSession = {
@@ -195,8 +201,8 @@ export class AuthService {
           createdAt: new Date(payload.iat || Date.now()).toISOString(),
           expiresAt: new Date(payload.exp || Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
         };
-        // Re-cache session in local memory
-        db.saveSession(restoredSession);
+        // Re-cache session in local memory (ignore errors on read-only fs)
+        try { db.saveSession(restoredSession); } catch { /* read-only fs */ }
         return {
           authenticated: true,
           user: this.toPublicProfile(user),

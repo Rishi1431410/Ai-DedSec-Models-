@@ -128,6 +128,7 @@ export async function syncProviderModels(
           const isVision = Boolean(
             item.input_types?.includes('image') ||
             item.tags?.some((t: string) => t.toLowerCase().includes('vision') || t.toLowerCase().includes('image')) ||
+            item.architecture?.input_modalities?.includes('image') ||
             cleanId.includes('vision') ||
             cleanId.includes('flash') ||
             isGemini
@@ -138,10 +139,18 @@ export async function syncProviderModels(
             item.context_length ||
             (cleanId.includes('1m') || isGemini ? 1048576 : cleanId.includes('2m') ? 2097152 : 128000);
 
+          // Build a richer display name for Lightning AI models
+          let displayName = cleanModelDisplayName(cleanId, item.name || item.displayName);
+          const isLightning = provider.id === 'prov-lightning';
+          if (isLightning && !displayName.toLowerCase().includes('lightning')) {
+            const providerLabel = item.provider?.name ? `via ${item.provider.name}` : 'Lightning AI';
+            displayName = `${displayName} (${providerLabel})`;
+          }
+
           const modelRecord: ModelRecord = {
             id: cleanId,
             name: cleanId,
-            displayName: cleanModelDisplayName(cleanId, item.name || item.displayName),
+            displayName,
             providerId: provider.id,
             providerName: provider.name,
             userId: userId || undefined,
@@ -153,7 +162,7 @@ export async function syncProviderModels(
             description: item.description_en || item.description || `Provided by ${provider.name}`,
             supportsVision: isVision,
             isAvailable: true,
-            tags: [provider.name, ...(Array.isArray(item.tags) ? item.tags : [])]
+            tags: [provider.name, ...(Array.isArray(item.tags) ? item.tags : []), ...(isLightning ? ['24/7', 'cloud'] : [])]
           };
 
           synced.push(modelRecord);

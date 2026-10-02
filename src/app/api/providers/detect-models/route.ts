@@ -184,9 +184,9 @@ export async function POST(req: NextRequest) {
       return a.id.localeCompare(b.id);
     });
 
-    // Optionally auto-register into db so they appear immediately in Model Selector
+    // Auto-register into db so they appear immediately in Model Selector
     if (saveToWorkspace && detectedModels.length > 0) {
-      for (const dm of detectedModels.slice(0, 30)) {
+      for (const dm of detectedModels) {
         const record: ModelRecord = {
           id: dm.id,
           providerId: dm.providerId,

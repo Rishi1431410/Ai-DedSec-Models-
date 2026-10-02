@@ -310,7 +310,7 @@ export default function WorkspacePage() {
           }
         }
 
-        const res = await fetch('/api/auth/session', { headers });
+        const res = await fetch('/api/auth/session', { headers, credentials: 'same-origin' });
         const data = await res.json();
         
         if (data.authenticated && data.user) {
@@ -378,7 +378,11 @@ export default function WorkspacePage() {
         }
       } catch (err) {
         console.error('Session check failed:', err);
-        setPageMode('landing');
+        // Don't log out if we have a stored token — network or serverless transient error
+        const hasStoredToken = typeof window !== 'undefined' && localStorage.getItem('dedsec_token');
+        if (!hasStoredToken) {
+          setPageMode('landing');
+        }
       } finally {
         setIsAuthChecking(false);
       }

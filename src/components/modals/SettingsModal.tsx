@@ -253,6 +253,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [loadingProviders, setLoadingProviders] = useState(false);
   const [testStatus, setTestStatus] = useState<Record<string, { testing: boolean; result?: string; success?: boolean }>>({});
   const [syncStatus, setSyncStatus] = useState<Record<string, { syncing: boolean; result?: string; success?: boolean; count?: number }>>({});
+  const [wakeStatus, setWakeStatus] = useState<Record<string, { waking: boolean; result?: string; success?: boolean; modelsCount?: number; latencyMs?: number }>>({});
   const [detectingStatus, setDetectingStatus] = useState<Record<string, { detecting: boolean; count?: number; error?: string }>>({});
   const [editingKey, setEditingKey] = useState<Record<string, string>>({});
   const [showKey, setShowKey] = useState<Record<string, boolean>>({});
@@ -490,6 +491,36 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       setSyncStatus((prev) => ({
         ...prev,
         [provider.id]: { syncing: false, result: 'Network error during sync', success: false }
+      }));
+    }
+  };
+
+  const handleWakeProvider = async (provider: Provider) => {
+    setWakeStatus((prev) => ({ ...prev, [provider.id]: { waking: true, result: undefined } }));
+    try {
+      const res = await fetch('/api/providers/wake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ providerId: provider.id, action: 'warm', modelName: 'lightning-ai/deepseek-v4.1-flash' })
+      });
+      const data = await res.json();
+      setWakeStatus((prev) => ({
+        ...prev,
+        [provider.id]: {
+          waking: false,
+          result: data.message || (data.success ? 'Lightning AI is ONLINE' : 'Wake failed'),
+          success: Boolean(data.success),
+          modelsCount: data.modelsCount,
+          latencyMs: data.latencyMs
+        }
+      }));
+      if (data.success) {
+        fetchProviders();
+      }
+    } catch {
+      setWakeStatus((prev) => ({
+        ...prev,
+        [provider.id]: { waking: false, result: 'Network error — could not reach Lightning AI', success: false }
       }));
     }
   };
@@ -1928,6 +1959,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                                       <RefreshCw className={`w-3 h-3 ${syncStatus[p.id]?.syncing ? 'animate-spin text-blue-600' : ''}`} />
                                       <span>{syncStatus[p.id]?.syncing ? 'Syncing...' : 'Sync Models'}</span>
                                     </button>
+
+                                    {/* Wake / Health Check Button — only for Lightning AI provider */}
+                                    {p.id === 'prov-lightning' && (
+                                      <button
+                                        type="button"
+                                        onClick={() => handleWakeProvider(p)}
+                                        disabled={wakeStatus[p.id]?.waking}
+                                        className="px-3 py-1.5 rounded-xl border border-purple-300 dark:border-purple-800 bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-purple-950/40 dark:to-cyan-950/40 hover:from-purple-100 hover:to-cyan-100 dark:hover:from-purple-900/60 dark:hover:to-cyan-900/60 text-xs font-semibold text-purple-800 dark:text-purple-300 transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                                        title="Wake Lightning AI — ping the API and warm up models"
+                                      >
+                                        <Zap className={`w-3 h-3 ${wakeStatus[p.id]?.waking ? 'animate-pulse text-purple-600' : ''}`} />
+                                        <span>{wakeStatus[p.id]?.waking ? 'Waking...' : '⚡ Wake Studio'}</span>
+                                      </button>
+                                    )}
                                   </div>
 
                                   {/* Prominent Live Connection Test Result */}
@@ -1951,6 +1996,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                                     >
                                       <span>{syncStatus[p.id]?.success ? '✓' : '⚠️'}</span>
                                       <span>{syncStatus[p.id]?.result}</span>
+                                    </div>
+                                  )}
+
+                                  {/* Lightning AI Wake / Health Result */}
+                                  {wakeStatus[p.id]?.result && (
+                                    <div
+                                      className={`text-[11px] font-medium pt-0.5 flex items-center gap-1.5 animate-in fade-in ${
+                                        wakeStatus[p.id]?.success ? 'text-purple-700 dark:text-purple-400' : 'text-rose-600 dark:text-rose-400'
+                                      }`}
+                                    >
+                                      <span>{wakeStatus[p.id]?.success ? '⚡' : '⚠️'}</span>
+                                      <span>{wakeStatus[p.id]?.result}</span>
+                                      {wakeStatus[p.id]?.latencyMs && (
+                                        <span className="text-neutral-400 dark:text-neutral-500 font-mono">({wakeStatus[p.id]?.latencyMs}ms)</span>
+                                      )}
                                     </div>
                                   )}
 

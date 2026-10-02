@@ -221,7 +221,7 @@ export const HostingManagerModal: React.FC<HostingManagerModalProps> = ({
                 </div>
                 <p className="text-neutral-600 dark:text-neutral-300">
                   Your Lightning AI Programmatic Key (<code>ce565...</code>) is now linked directly to your sovereign workstation!
-                  You have access to <b>DeepSeek V4.1 Flash</b>, <b>Qwen 3.8 27B</b>, and <b>GPT-4o</b> running directly in the cloud 24/7 without needing your home PC or local studio open.
+                  You have access to <b>DeepSeek V4.1 Flash</b>, <b>Qwen 3.8 27B</b>, <b>GPT-4o</b>, <b>Gemma 4 31B</b>, <b>GLM 5.3</b>, <b>MIMO v2.6 Pro</b> and more — running directly in the cloud 24/7 without needing your home PC or local studio open.
                 </p>
               </div>
 
@@ -262,6 +262,10 @@ bash ~/lightning_model_server.sh
                     <li><code>lightning-ai/deepseek-v4.1-flash</code> (Instant)</li>
                     <li><code>lightning-ai/Qwen3.8-27B</code> (High IQ)</li>
                     <li><code>openai/gpt-4o</code> (Multi-modal)</li>
+                    <li><code>lightning-ai/gemma-4-31B-it</code> (31B Open)</li>
+                    <li><code>lightning-ai/glm-5.3</code> (Frontier)</li>
+                    <li><code>lightning-ai/glm-5.3-flash</code> (Fast)</li>
+                    <li><code>lightning-ai/mimo-v2.6-pro</code> (Pro)</li>
                   </ul>
                 </div>
                 <div className="p-3 rounded-lg border border-cyan-500/20 bg-cyan-500/5">

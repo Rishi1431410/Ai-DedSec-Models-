@@ -455,10 +455,11 @@ export async function* runAgentLoop(options: AgentLoopOptions): AsyncGenerator<S
         }
       }
 
-      // Rank fallback candidates: same provider first (fastest), then recognized high-capability models
+      // Rank fallback candidates: if auth error, switch to a DIFFERENT provider immediately; otherwise prefer same provider
+      const isAuthError = /401|unauthorized|invalid api key|forbidden/i.test(msg);
       fallbackCandidates.sort((a, b) => {
-        const aSame = a.provider.id === options.targetProvider.id ? 5 : 0;
-        const bSame = b.provider.id === options.targetProvider.id ? 5 : 0;
+        const aSame = a.provider.id === options.targetProvider.id ? (isAuthError ? -10 : 5) : 0;
+        const bSame = b.provider.id === options.targetProvider.id ? (isAuthError ? -10 : 5) : 0;
         const aScore = (/llama-3\.3|qwen2\.5|mixtral|deepseek|gpt-4o|claude|gemini/i.test(a.model.name || a.model.id) ? 3 : 0) + aSame;
         const bScore = (/llama-3\.3|qwen2\.5|mixtral|deepseek|gpt-4o|claude|gemini/i.test(b.model.name || b.model.id) ? 3 : 0) + bSame;
         return bScore - aScore;
