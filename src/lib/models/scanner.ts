@@ -22,13 +22,19 @@ export interface ScannedGGUF {
  * Scan the ./models_store directory for all .gguf files
  */
 export function scanLocalModelsStore(): ScannedGGUF[] {
-  if (!fs.existsSync(MODELS_STORE_DIR)) {
-    fs.mkdirSync(MODELS_STORE_DIR, { recursive: true });
-    return [];
-  }
+  try {
+    if (!fs.existsSync(MODELS_STORE_DIR)) {
+      try {
+        fs.mkdirSync(MODELS_STORE_DIR, { recursive: true });
+      } catch {
+        // Read-only filesystem (e.g., Vercel / AWS Lambda)
+        return [];
+      }
+      return [];
+    }
 
-  const files = fs.readdirSync(MODELS_STORE_DIR);
-  const scanned: ScannedGGUF[] = [];
+    const files = fs.readdirSync(MODELS_STORE_DIR);
+    const scanned: ScannedGGUF[] = [];
 
   // First pass: identify all mmproj projector files
   const mmprojFiles = files.filter(
@@ -144,4 +150,7 @@ export function scanLocalModelsStore(): ScannedGGUF[] {
   }
 
   return scanned;
+  } catch (outerErr) {
+    return [];
+  }
 }

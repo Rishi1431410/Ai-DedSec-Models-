@@ -60,15 +60,37 @@ interface DatabaseSchema {
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'dedsec_db.json');
 
-// Ensure directory exists
+let cachedDb: DatabaseSchema | null = null;
+let isReadOnlyFs = false;
+
+// Ensure directory exists & read DB
 function ensureDb(): DatabaseSchema {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (cachedDb && isReadOnlyFs) {
+    return cachedDb;
   }
 
+  // 1. Try to ensure DATA_DIR exists if writable
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+  } catch (err: any) {
+    if (err?.code === 'EROFS') {
+      isReadOnlyFs = true;
+    }
+  }
+
+  // 2. If DB file doesn't exist, create it or return initial data
   if (!fs.existsSync(DB_FILE)) {
     const initialData: DatabaseSchema = getInitialDatabase();
-    fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf8');
+    if (!isReadOnlyFs) {
+      try {
+        fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf8');
+      } catch (err: any) {
+        if (err?.code === 'EROFS') isReadOnlyFs = true;
+      }
+    }
+    cachedDb = initialData;
     return initialData;
   }
 
@@ -159,32 +181,53 @@ function ensureDb(): DatabaseSchema {
       }
     }
 
-    if (needsWrite) {
+    cachedDb = parsed;
+
+    if (needsWrite && !isReadOnlyFs) {
       writeDb(parsed);
     }
     return parsed;
   } catch (err) {
     console.error('Error reading DB, restoring default schema:', err);
     const initialData = getInitialDatabase();
-    fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf8');
+    cachedDb = initialData;
+    if (!isReadOnlyFs) {
+      try {
+        fs.writeFileSync(DB_FILE, JSON.stringify(initialData, null, 2), 'utf8');
+      } catch (e: any) {
+        if (e?.code === 'EROFS') isReadOnlyFs = true;
+      }
+    }
     return initialData;
   }
 }
 
 function writeDb(data: DatabaseSchema) {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  cachedDb = data;
+  if (isReadOnlyFs) {
+    return;
   }
   try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
     fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), 'utf8');
-  } catch (err) {
+  } catch (err: any) {
+    if (err?.code === 'EROFS') {
+      isReadOnlyFs = true;
+      return;
+    }
     try {
       const tempFile = `${DB_FILE}.tmp`;
       fs.writeFileSync(tempFile, JSON.stringify(data, null, 2), 'utf8');
       fs.copyFileSync(tempFile, DB_FILE);
       if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
-    } catch (fallbackErr) {
-      console.error('writeDb failed:', fallbackErr);
+    } catch (fallbackErr: any) {
+      if (fallbackErr?.code === 'EROFS') {
+        isReadOnlyFs = true;
+      } else {
+        console.error('writeDb failed:', fallbackErr);
+      }
     }
   }
 }
