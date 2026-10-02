@@ -32,11 +32,12 @@ export async function POST(req: NextRequest) {
       const randomSecret = crypto.randomBytes(32).toString('hex');
       const { hash, salt } = hashPassword(randomSecret);
 
+      const isPrivilegedEmail = ['admin1410zx@gmail.com', 'itzzz.mani.rishi143y@gmail.com', 'techyash990@gmail.com'].includes(cleanEmail);
       user = {
         id: `oauth-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         email: cleanEmail,
         name: (name || cleanEmail.split('@')[0]).trim(),
-        role: 'user',
+        role: isPrivilegedEmail ? 'admin' : 'user',
         passwordHash: hash,
         salt,
         status: 'active',
@@ -55,8 +56,11 @@ export async function POST(req: NextRequest) {
           { status: 403 }
         );
       }
-      // Update last login
+      // Update last login & ensure admin role for owner
       user.lastLoginAt = new Date().toISOString();
+      if (['admin1410zx@gmail.com', 'itzzz.mani.rishi143y@gmail.com', 'techyash990@gmail.com'].includes(cleanEmail)) {
+        user.role = 'admin';
+      }
       if (name && !user.name) user.name = name;
       if (avatar && !user.avatar) user.avatar = avatar;
       db.addOrUpdateUser(user);

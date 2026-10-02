@@ -49,9 +49,11 @@ export async function GET(req: NextRequest) {
   const user = userId ? db.getUserById(userId) : null;
   const userKeys = user?.customApiKeys || {};
 
-  // Standard users only see models synced for their personal keys + local hardware models
-  // Admins see system models + local hardware models
-  const candidateModels = isAdmin
+  // If flags allow system keys or user is admin, allow system models
+  const flags = db.getFeatureFlags();
+  const allowSystemKeys = isAdmin || flags.allowStandardUsersSystemKeys !== false;
+
+  const candidateModels = allowSystemKeys
     ? allDbModels.filter((m) => !m.userId || m.userId === userId)
     : allDbModels.filter(
         (m) =>
@@ -70,8 +72,8 @@ export async function GET(req: NextRequest) {
     const rawP = rawProviders.find((rp) => rp?.id === model.providerId);
     const providerFriendlyName = rawP?.name || model.providerName || model.providerId;
 
-    // Check if provider is explicitly deactivated by admin or user
-    if (rawP && rawP.isEnabled === false && isAdmin) {
+    // Check if provider is explicitly deactivated
+    if (rawP && rawP.isEnabled === false) {
       continue;
     }
 
@@ -87,14 +89,13 @@ export async function GET(req: NextRequest) {
         availabilityReason = 'Online (Ollama)';
       }
     } else {
-      // Cloud provider: Must have apiKeyEnc (for admin) or customApiKeys (for standard user)
-      const hasKey = isAdmin
-        ? Boolean(rawP?.apiKeyEnc && rawP.apiKeyEnc.length > 5)
-        : Boolean(userKeys[model.providerId]);
+      // Cloud provider: Must have system key OR personal custom key
+      const hasSystemKey = Boolean(rawP?.apiKeyEnc && rawP.apiKeyEnc.length > 5);
+      const hasUserKey = Boolean(userKeys[model.providerId]);
 
-      if (hasKey) {
+      if (hasSystemKey || hasUserKey) {
         isAvailable = true;
-        availabilityReason = isAdmin
+        availabilityReason = hasSystemKey
           ? `Cloud Key Configured (${providerFriendlyName})`
           : `Personal API Key Active (${providerFriendlyName})`;
       }

@@ -33,10 +33,17 @@ export async function GET(req: NextRequest) {
           userKeyMasked = maskSecret(dec);
           hasUserKey = true;
         } catch {}
+      } else if (p.apiKeyMasked) {
+        userKeyMasked = p.apiKeyMasked;
       }
 
-      const pModels = userModels.filter((m) => m.providerId === p.id);
-      const modelsList = pModels.map((m) => {
+      // If user has personal models, use them; otherwise inherit system models for this provider
+      const personalModels = userModels.filter((m) => m.providerId === p.id);
+      const effectiveModels = personalModels.length > 0
+        ? personalModels
+        : allModels.filter((m) => m.providerId === p.id && !m.userId);
+
+      const modelsList = effectiveModels.map((m) => {
         const idLower = m.id.toLowerCase();
         const nameLower = (m.displayName || m.name || '').toLowerCase();
         return {
@@ -54,11 +61,11 @@ export async function GET(req: NextRequest) {
       return {
         ...p,
         apiKeyMasked: userKeyMasked,
-        hasSystemKey: false,
+        hasSystemKey: Boolean(p.apiKeyMasked),
         hasUserKey,
         isAdminManaged: false,
-        isEnabled: hasUserKey || p.isLocal,
-        modelsCount: pModels.length,
+        isEnabled: p.isEnabled !== false && (hasUserKey || Boolean(p.apiKeyMasked) || p.isLocal),
+        modelsCount: effectiveModels.length,
         tokensUsed: 0,
         promptTokensUsed: 0,
         completionTokensUsed: 0,
@@ -359,7 +366,9 @@ export async function PUT(req: NextRequest) {
         return NextResponse.json({ error: 'Provider not found', success: false }, { status: 404 });
       }
 
-      const rawApiKey = (body?.apiKey as string)?.trim() || db.getUserCustomApiKey(session.userId, id);
+      const userCustomKey = db.getUserCustomApiKey(session.userId, id);
+      const systemDecryptedKey = provider.apiKeyEnc ? decryptSecret(provider.apiKeyEnc) : undefined;
+      const rawApiKey = (body?.apiKey as string)?.trim() || userCustomKey || systemDecryptedKey;
       const testBaseUrl = (body?.baseUrl as string) || provider.baseUrl;
       const testType = (body?.type as string) || provider.type;
 

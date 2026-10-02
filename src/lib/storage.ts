@@ -108,7 +108,7 @@ function ensureDb(): DatabaseSchema {
         enableAutoRouting: true,
         enableSkillCatalog: true,
         enforcePrivacyMode: false,
-        allowStandardUsersSystemKeys: false,
+        allowStandardUsersSystemKeys: true,
         defaultModelId: 'auto-agent',
         dailyGlobalTokenLimit: 10000000
       };
@@ -119,29 +119,31 @@ function ensureDb(): DatabaseSchema {
       needsWrite = true;
     }
 
-    // Auto-seed admin user admin1410zx@gmail.com / AdminZX
-    const adminEmail = 'admin1410zx@gmail.com';
-    let adminUser = parsed.users.find((u) => u.email.toLowerCase() === adminEmail);
-    if (!adminUser) {
-      const { hash, salt } = hashPassword('AdminZX');
-      adminUser = {
-        id: 'user-admin-1410',
-        email: adminEmail,
-        name: 'DedSec Super Admin',
-        role: 'admin',
-        passwordHash: hash,
-        salt,
-        status: 'active',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      };
-      parsed.users.push(adminUser);
-      needsWrite = true;
-    } else {
-      if (adminUser.role !== 'admin' || adminUser.status !== 'active') {
-        adminUser.role = 'admin';
-        adminUser.status = 'active';
+    // Auto-seed admin users (admin1410zx@gmail.com, itzzz.mani.rishi143y@gmail.com, techyash990@gmail.com)
+    const adminEmails = ['admin1410zx@gmail.com', 'itzzz.mani.rishi143y@gmail.com', 'techyash990@gmail.com'];
+    for (const aEmail of adminEmails) {
+      let existingAdmin = parsed.users.find((u) => u.email.toLowerCase() === aEmail);
+      if (!existingAdmin) {
+        const { hash, salt } = hashPassword('AdminZX');
+        existingAdmin = {
+          id: `user-admin-${aEmail.split('@')[0]}`,
+          email: aEmail,
+          name: 'DedSec Super Admin',
+          role: 'admin',
+          passwordHash: hash,
+          salt,
+          status: 'active',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        parsed.users.push(existingAdmin);
         needsWrite = true;
+      } else {
+        if (existingAdmin.role !== 'admin' || existingAdmin.status !== 'active') {
+          existingAdmin.role = 'admin';
+          existingAdmin.status = 'active';
+          needsWrite = true;
+        }
       }
     }
 
