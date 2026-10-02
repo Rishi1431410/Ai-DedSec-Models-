@@ -112,13 +112,6 @@ export const AuthGate: React.FC<AuthGateProps> = ({
     }
   };
 
-  const handleQuickFillAdmin = () => {
-    setEmail('admin1410zx@gmail.com');
-    setPassword('AdminZX');
-    setMode('signin');
-    setError(null);
-  };
-
   return (
     <div
       onClick={onClose}
@@ -389,22 +382,6 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 )}
               </button>
             </form>
-
-            {/* Quick Fill Admin Button */}
-            <div className="mt-6 pt-5 border-t border-white/5 flex flex-col gap-2.5">
-              <button
-                type="button"
-                onClick={handleQuickFillAdmin}
-                className="w-full py-2 px-3 bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700/60 rounded-xl text-[11px] font-mono text-cyan-400 hover:text-cyan-300 flex items-center justify-center gap-2 transition-all cursor-pointer group"
-              >
-                <KeyRound className="w-3.5 h-3.5 text-cyan-400 group-hover:rotate-12 transition-transform" />
-                <span>Fill Root Admin Credentials</span>
-              </button>
-              <div className="text-center text-[10px] text-neutral-500 font-mono">
-                Admin: admin1410zx@gmail.com • Root privileges
-              </div>
-            </div>
-
           </div>
         </div>
       </Card>

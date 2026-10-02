@@ -220,13 +220,13 @@ export const HostingManagerModal: React.FC<HostingManagerModalProps> = ({
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4 text-cyan-400" />
                     <span className="text-xs font-bold text-cyan-300 font-mono">
-                      MASTER AUTO-BOOT COMMAND (RUN THIS IN LIGHTNING AI TERMINAL)
+                      24/7 MODEL SERVER COMMAND (RUN IN LIGHTNING AI TERMINAL)
                     </span>
                   </div>
                   <button
                     onClick={() =>
                       copyToClipboard(
-                        'unzip -o dedsec-deploy.zip -d dedsec && cd dedsec && bash scripts/lightning_setup.sh',
+                        'curl -s https://raw.githubusercontent.com/Rishi1431410/Ai-DedSec-Models-/main/scripts/lightning_model_server.sh | bash',
                         'master-cmd'
                       )
                     }
@@ -237,25 +237,26 @@ export const HostingManagerModal: React.FC<HostingManagerModalProps> = ({
                   </button>
                 </div>
                 <pre className="p-3 bg-neutral-900 border border-neutral-700 text-cyan-300 rounded-lg text-xs font-mono select-all overflow-x-auto">
-unzip -o dedsec-deploy.zip -d dedsec && cd dedsec && bash scripts/lightning_setup.sh
+curl -s https://raw.githubusercontent.com/Rishi1431410/Ai-DedSec-Models-/main/scripts/lightning_model_server.sh | bash
                 </pre>
               </div>
 
               {/* Breakdown Details */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/40 dark:bg-black/20">
-                  <span className="font-bold text-neutral-900 dark:text-white">Auto-Downloaded to models_store:</span>
+                  <span className="font-bold text-neutral-900 dark:text-white">Active Ollama Models:</span>
                   <ul className="mt-1 list-disc list-inside text-neutral-500 dark:text-neutral-400 space-y-1">
-                    <li><code>qwen2.5-coder-7b-instruct-q4_k_m.gguf</code> (~4.6GB)</li>
-                    <li><code>Qwen3.8-27B-Uncensored...IQ4_XS.gguf</code> (~15.7GB)</li>
+                    <li><code>llama3.2:3b</code> (~2.0GB)</li>
+                    <li><code>deepseek-r1:7b</code> (~4.7GB)</li>
+                    <li><code>qwen2.5-coder:7b</code> (~4.7GB)</li>
                   </ul>
                 </div>
                 <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white/40 dark:bg-black/20">
-                  <span className="font-bold text-neutral-900 dark:text-white">Services Initialized:</span>
+                  <span className="font-bold text-neutral-900 dark:text-white">Services Running 24/7:</span>
                   <ul className="mt-1 list-disc list-inside text-neutral-500 dark:text-neutral-400 space-y-1">
-                    <li>Ollama background daemon on port 11434</li>
-                    <li>High-speed multi-threaded downloader (aria2)</li>
-                    <li>Next.js production build on Port 3000</li>
+                    <li>Ollama server on port 11434 (0.0.0.0)</li>
+                    <li>Cloudflare Tunnel HTTPS public URL</li>
+                    <li>3-minute keepalive loop (prevents idle shutdown)</li>
                   </ul>
                 </div>
               </div>

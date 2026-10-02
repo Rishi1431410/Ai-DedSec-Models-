@@ -28,6 +28,9 @@
 *.mp4
 *.gif
 *.png
+!public/*.mp4
+!public/*.gif
+!public/*.png
 *.db
 *.gguf
 models_store/
