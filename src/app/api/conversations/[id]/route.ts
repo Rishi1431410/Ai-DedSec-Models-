@@ -12,7 +12,8 @@ export async function GET(
   const userId = session?.userId;
 
   let conversation = db.getConversation(id);
-  if (conversation && !isAdmin && conversation.userId && conversation.userId !== userId) {
+  // Only strictly block if session is active AND both session user and conversation user exist AND user is non-admin AND IDs mismatch
+  if (conversation && session && !isAdmin && conversation.userId && userId && conversation.userId !== userId) {
     return NextResponse.json({ error: 'Conversation not found' }, { status: 404 });
   }
 

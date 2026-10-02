@@ -972,10 +972,28 @@ export default function WorkspacePage() {
       setIsStreaming(false);
       setStreamingStatus(null);
       abortControllerRef.current = null;
+
+      // Ensure completed assistant message is safely preserved in current activeConversation state
+      setCurrentAssistantMessage((currentAsst) => {
+        if (currentAsst && currentAsst.content) {
+          setActiveConversation((prev) => {
+            if (!prev) return prev;
+            const alreadyHasMsg = prev.messages.some((m) => m.id === currentAsst.id);
+            if (!alreadyHasMsg) {
+              return {
+                ...prev,
+                messages: [...prev.messages, currentAsst]
+              };
+            }
+            return prev;
+          });
+        }
+        return null;
+      });
+
       if (convId) {
         loadConversation(convId);
       }
-      setCurrentAssistantMessage(null);
     }
   };
 

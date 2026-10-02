@@ -14,10 +14,9 @@ export async function GET(req: NextRequest) {
   const workspaceId = searchParams.get('workspaceId') || undefined;
   const user = await getUserFromRequest(req);
 
-  // If user is admin, allow viewing all conversations. If normal user, filter by user.id
   let conversations = db.getConversations(workspaceId);
-  if (user && user.role !== 'admin') {
-    conversations = conversations.filter((c) => c.userId === user.id);
+  if (user && user.role !== 'admin' && user.id) {
+    conversations = conversations.filter((c) => !c.userId || c.userId === user.id);
   }
 
   return NextResponse.json({ conversations });
