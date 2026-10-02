@@ -427,21 +427,11 @@ export async function* runAgentLoop(options: AgentLoopOptions): AsyncGenerator<S
       const msg = streamErr instanceof Error ? streamErr.message : String(streamErr);
       console.warn(`Primary model stream error (${options.targetModelRecord.id} / ${options.targetProvider.name}):`, msg);
 
-      // If user explicitly chose this model, report the issue directly instead of silently chatting with a different provider
-      const isExplicitSelection = options.targetModelRecord.id !== 'auto' && options.targetModelRecord.id !== 'auto-agent';
-      if (isExplicitSelection) {
-        const isLightning = options.targetProvider.id === 'prov-lightning';
-        const studioHelp = isLightning
-          ? `\n\n⚡ **Your Lightning AI Studio ('DedSec Ai') appears to be sleeping or starting up.**\n1. Open your studio: https://lightning.ai/rishi143y/default-project/studios/dedsec-ai/code\n2. Run \`bash ~/lightning_model_server.sh\` in the studio terminal\n3. Click "⚡ Wake Studio" in Settings once ready.`
-          : '';
-        yield {
-          type: 'error',
-          data: {
-            message: `Could not reach ${options.targetModelRecord.displayName || options.targetModelRecord.id} (${options.targetProvider.name}): ${msg}${studioHelp}`
-          }
-        };
-        break;
-      }
+      // If primary model fails (e.g. Lightning AI Studio is sleeping or offline), seamlessly fail over to an active online engine so chat never breaks
+      const wasLightning = options.targetProvider.id === 'prov-lightning';
+      const failoverBanner = wasLightning
+        ? `> ⚡ *Lightning Studio ('DedSec Ai') is currently offline/sleeping. Answered via backup model so your work is not interrupted.*\n\n`
+        : '';
 
       // Automated Multi-Model Failover only for auto/router mode
       const userModels = options.userRole === 'admin'
@@ -490,10 +480,13 @@ export async function* runAgentLoop(options: AgentLoopOptions): AsyncGenerator<S
             detail: `⚡ Auto Failover: ${options.targetModelRecord.displayName || options.targetModelRecord.id} error (${msg.slice(0, 40)}...). Seamlessly switching to ${candidate.model.displayName || candidate.model.id} (${candidate.provider.name})...`
           }
         };
-
         try {
           const fbAdapter = new OpenAICompatibleAdapter(candidate.provider.baseUrl, candidate.apiKey);
           currentStepText = '';
+          if (failoverBanner) {
+            currentStepText = failoverBanner;
+            yield { type: 'delta', data: { text: failoverBanner } };
+          }
           for await (const chunk of fbAdapter.streamChat({
             model: candidate.model.name || candidate.model.id,
             messages: workingMessages,

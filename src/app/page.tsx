@@ -966,6 +966,15 @@ export default function WorkspacePage() {
                       }
                     : prev
                 );
+              } else if (eventType === 'error') {
+                setCurrentAssistantMessage((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        content: (prev.content ? prev.content + '\n\n' : '') + (data.message || 'Inference error.')
+                      }
+                    : prev
+                );
               } else if (eventType === 'done') {
                 setCurrentAssistantMessage((prev) =>
                   prev

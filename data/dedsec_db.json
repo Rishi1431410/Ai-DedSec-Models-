@@ -14856,6 +14856,75 @@
                            "updatedAt":  "2026-10-02T19:16:36.110Z",
                            "preferredModel":  "lightning-qwen-27b",
                            "preferredProvider":  "prov-lightning"
+                       },
+                       {
+                           "id":  "task-1790970200164-n7j7",
+                           "conversationId":  "test-conv-fallback-flow",
+                           "objective":  "Hello! Are you working?",
+                           "currentGoal":  "Hello! Are you working?",
+                           "currentStep":  {
+                                               "id":  "step-1",
+                                               "description":  "Analyze requirements, architecture, and establish execution plan",
+                                               "status":  "running"
+                                           },
+                           "plan":  [
+                                        {
+                                            "id":  "step-1",
+                                            "title":  "Architecture \u0026 execution plan",
+                                            "status":  "running"
+                                        },
+                                        {
+                                            "id":  "step-2",
+                                            "title":  "Core implementation / execution",
+                                            "status":  "pending"
+                                        },
+                                        {
+                                            "id":  "step-3",
+                                            "title":  "Verification \u0026 testing",
+                                            "status":  "pending"
+                                        }
+                                    ],
+                           "completedWork":  [
+
+                                             ],
+                           "pendingWork":  [
+                                               "Core implementation / execution",
+                                               "Verification \u0026 testing"
+                                           ],
+                           "decisions":  [
+
+                                         ],
+                           "constraints":  [
+                                               "Preserve existing working interfaces",
+                                               "Produce production-grade code without placeholders"
+                                           ],
+                           "activeSkills":  [
+                                                "software-architecture",
+                                                "avalonia-layout-zafiro",
+                                                "ontoly-software-graph",
+                                                "warehouse"
+                                            ],
+                           "activeTools":  [
+                                               "workspace_files",
+                                               "terminal_runner",
+                                               "code_sandbox",
+                                               "code_analysis",
+                                               "web_search",
+                                               "git_explorer",
+                                               "memory_recall"
+                                           ],
+                           "artifacts":  [
+
+                                         ],
+                           "importantToolResults":  [
+
+                                                    ],
+                           "errors":  [
+
+                                      ],
+                           "updatedAt":  "2026-10-02T19:43:27.578Z",
+                           "preferredModel":  "gemini-3.6-flash",
+                           "preferredProvider":  "prov-gemini"
                        }
                    ],
     "runs":  [
@@ -15755,6 +15824,25 @@
                      "costEstimate":  0.001388,
                      "latencyMs":  514,
                      "completedAt":  "2026-10-02T19:16:36.124Z"
+                 },
+                 {
+                     "id":  "run-1790970200144-kf9k",
+                     "conversationId":  "test-conv-fallback-flow",
+                     "selectedModelId":  "lightning-qwen-27b",
+                     "resolvedModelId":  "lightning-qwen-27b",
+                     "selectedMode":  "manual",
+                     "provider":  "Lightning AI Studio (DedSec Ai)",
+                     "status":  "completed",
+                     "attemptNumber":  1,
+                     "startedAt":  "2026-10-02T19:43:20.144Z",
+                     "tokenUsage":  {
+                                        "inputTokens":  1612,
+                                        "outputTokens":  123,
+                                        "totalTokens":  1735
+                                    },
+                     "costEstimate":  0.001981,
+                     "latencyMs":  7442,
+                     "completedAt":  "2026-10-02T19:43:27.587Z"
                  }
              ],
     "toolExecutions":  [
