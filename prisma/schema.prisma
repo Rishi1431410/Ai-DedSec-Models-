@@ -1,0 +1,138 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String         @id @default(uuid())
+  username      String         @unique
+  passwordHash  String
+  role          String         @default("RESEARCHER") // ADMIN, RESEARCHER, OPERATOR
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  workspaces    Workspace[]
+  conversations Conversation[]
+  budgets       Budget[]
+}
+
+model Workspace {
+  id            String         @id @default(uuid())
+  name          String
+  slug          String         @unique
+  description   String?
+  mode          String         @default("SECURITY_LAB") // CHAT, CODING, SECURITY_LAB, MULTI_MODEL
+  isLocalOnly   Boolean        @default(true)
+  userId        String?
+  user          User?          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conversations Conversation[]
+  projects      Project[]
+  createdAt     DateTime       @default(now())
+}
+
+model Project {
+  id            String         @id @default(uuid())
+  name          String
+  workspaceId   String
+  workspace     Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  targetScope   String?        // e.g. "localhost", "10.10.10.0/24"
+  authConfirmed Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+}
+
+model Conversation {
+  id            String         @id @default(uuid())
+  title         String         @default("New Session")
+  workspaceId   String
+  workspace     Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  userId        String?
+  user          User?          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pinned        Boolean        @default(false)
+  favorite      Boolean        @default(false)
+  archived      Boolean        @default(false)
+  activeModelId String?
+  activeProviderId String?
+  messages      Message[]
+  tokenUsages   TokenUsage[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Message {
+  id             String        @id @default(uuid())
+  conversationId String
+  conversation   Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String        // user, assistant, system, tool
+  content        String
+  reasoning      String?
+  toolCalls      String?       // JSON string
+  toolResults    String?       // JSON string
+  modelUsed      String?
+  providerUsed   String?
+  inputTokens    Int?          @default(0)
+  outputTokens   Int?          @default(0)
+  latencyMs      Int?          @default(0)
+  createdAt      DateTime      @default(now())
+}
+
+model Provider {
+  id          String           @id @default(uuid())
+  name        String
+  type        String           // "ollama", "llamacpp", "openai-compatible", "groq", "litellm"
+  baseUrl     String
+  apiKeyEnc   String?          // Encrypted AES-256-GCM
+  isEnabled   Boolean          @default(true)
+  isDefault   Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  models      ModelRecord[]
+}
+
+model ModelRecord {
+  id          String           @id @default(uuid())
+  providerId  String
+  provider    Provider         @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  modelId     String
+  name        String
+  isLocal     Boolean          @default(true)
+  contextLen  Int              @default(32768)
+  parameters  String?
+  quantization String?
+  vramRequiredMb Int?
+  isLoaded    Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+}
+
+model TokenUsage {
+  id             String        @id @default(uuid())
+  conversationId String?
+  conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  provider       String
+  model          String
+  inputTokens    Int
+  outputTokens   Int
+  totalTokens    Int
+  latencyMs      Int
+  estimatedCost  Float         @default(0.0)
+  status         String        @default("SUCCESS")
+  createdAt      DateTime      @default(now())
+}
+
+model Budget {
+  id          String           @id @default(uuid())
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  period      String           // "DAILY", "MONTHLY"
+  limitAmount Float
+  currentUsage Float           @default(0.0)
+  hardStop    Boolean          @default(true)
+}
+
+model AuditLog {
+  id          String           @id @default(uuid())
+  action      String
+  details     String
+  timestamp   DateTime         @default(now())
+}

@@ -1,0 +1,21 @@
+[package]
+name = "dedsec-ai"
+version = "1.0.0"
+description = "DedSec AI - Sovereign AI Operating System Desktop & Mobile"
+authors = ["DedSec Core Security Team"]
+edition = "2021"
+
+[lib]
+name = "dedsec_ai_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = ["tray-icon"] }
+tauri-plugin-shell = "2.0.0"
+tauri-plugin-process = "2.0.0"
+tauri-plugin-os = "2.0.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

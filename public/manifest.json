@@ -1,0 +1,36 @@
+{
+  "name": "DedSec AI - Sovereign Operating System",
+  "short_name": "DedSec AI",
+  "description": "Sovereign local-first AI workstation with hybrid cloud LLM gateway, autonomous agents, and tactical skills.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08090b",
+  "theme_color": "#06b6d4",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/web-icon.gif",
+      "sizes": "512x512",
+      "type": "image/gif",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "utilities", "developer"],
+  "shortcuts": [
+    {
+      "name": "New Chat",
+      "url": "/?action=new",
+      "description": "Start a fresh sovereign chat session"
+    },
+    {
+      "name": "Model Arena",
+      "url": "/?mode=battle",
+      "description": "Launch side-by-side LLM battle"
+    }
+  ]
+}

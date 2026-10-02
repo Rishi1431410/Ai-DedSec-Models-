@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚡ DEDSEC AI WORKSPACE
+> *"One interface. Every model. Local-first intelligence."*
 
-## Getting Started
+DEDSEC AI WORKSPACE is a production-quality, local-first AI workstation providing a ChatGPT-class interface designed for software engineers, security researchers, and systems architects.
 
-First, run the development server:
+---
 
+## 🚀 Key Features
+
+- **Multi-Provider & Local-First**: Connect native **Ollama**, **llama.cpp**, **vLLM**, **OpenAI-compatible APIs**, **Groq**, **Anthropic**, **OpenRouter**, or an optional **LiteLLM Gateway**.
+- **Contextual Security Policy Engine**: Authorizes deep technical exploration (ASLR, buffer overflow root causes, ROP gadgets, YARA/Sigma rules, CTF challenges) while safeguarding against real-world destructive attacks and credential theft.
+- **Sandboxed Tool Execution**: Integrated execution terminal running Python, JavaScript, and shell scripts with configurable resource bounds and timeouts.
+- **Hardware Telemetry**: Live CPU load, system RAM usage, NVIDIA GPU utilization, and VRAM monitoring.
+- **Command Palette (`Ctrl+K` / `Cmd+K`)**: Rapid keyboard-driven navigation across workspaces, models, and system actions.
+- **Real-Time Token & Budget Accounting**: Live token usage progress bar, context limit warnings, and financial hard-stop safety limits.
+- **Encrypted Credential Vault**: Server-side AES-256-GCM encryption for all provider API keys with masked presentation.
+
+---
+
+## 🛠️ Quick Start
+
+### 1. Prerequisites
+- **Node.js**: v20+ (Node v24 supported)
+- **Local Model Engine (Optional)**: [Ollama](https://ollama.com/) running on `http://127.0.0.1:11434`
+
+### 2. Installation
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd models
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Environment Configuration
+Copy `.env.example` to `.env`:
+```bash
+cp .env.example .env
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Run the Application
+```bash
+# Development Mode
+npm run dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Production Build & Start
+npm run build
+npm run start
+```
+Access the workstation in your browser at `http://localhost:3000`.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🧪 Testing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run the automated unit & integration test suite:
+```bash
+npm test
+```
+Verifies:
+- AES-256-GCM encryption and decryption roundtrip
+- Secret masking algorithms
+- Security Policy Engine rules (Allowed CTF/Defensive vs Blocked attacks)
+- Accurate token estimation and context window utilization
+- Zero-cost calculation for local models
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🐳 Docker Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Run with Docker Compose:
+```bash
+# Standard local workstation
+docker compose up -d
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Local workstation + Ollama GPU acceleration
+docker compose --profile local up -d
+
+# Enterprise Gateway + PostgreSQL + Redis + LiteLLM
+docker compose --profile gateway up -d
+```
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl + K` / `Cmd + K` | Open Command Palette |
+| `Ctrl + N` / `Cmd + N` | Create New Session |
+| `Enter` | Send prompt |
+| `Shift + Enter` | Newline in input |
+| `/` (in prompt) | Open Slash Command Palette |
+
+---
+
+## 🛡️ Security Research Disclaimer
+DEDSEC AI WORKSPACE is intended strictly for authorized educational research, defensive security engineering, CTF competitions, and system auditing. All activities should adhere to applicable local laws and organizational authorization policies.

@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  # DEDSEC Web Application (Frontend & API Server)
+  dedsec-workspace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dedsec_workspace
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:./data/dedsec_db.sqlite
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - DEDSEC_SECRET_KEY=${DEDSEC_SECRET_KEY:-dedsec-super-secret-vault-key-32chars}
+    volumes:
+      - ./data:/app/data
+    networks:
+      - dedsec-net
+
+  # Ollama Local Inference Engine (Profile: local)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: dedsec_ollama
+    profiles:
+      - local
+      - all
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    # Enable NVIDIA GPU acceleration if available
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - dedsec-net
+
+  # LiteLLM Gateway & Router (Profile: gateway)
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: dedsec_litellm
+    profiles:
+      - gateway
+      - all
+    ports:
+      - "4000:4000"
+    environment:
+      - DATABASE_URL=postgresql://dedsec:dedsec_pass@postgres:5432/dedsec_litellm
+      - STORE_MODEL_IN_DB=True
+    networks:
+      - dedsec-net
+    depends_on:
+      - postgres
+      - redis
+
+  # PostgreSQL for Enterprise Multi-User / LiteLLM (Profile: gateway)
+  postgres:
+    image: postgres:16-alpine
+    container_name: dedsec_postgres
+    profiles:
+      - gateway
+      - all
+    environment:
+      POSTGRES_USER: dedsec
+      POSTGRES_PASSWORD: dedsec_pass
+      POSTGRES_DB: dedsec_litellm
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - dedsec-net
+
+  # Redis for Caching & Rate-Limiting (Profile: gateway)
+  redis:
+    image: redis:7-alpine
+    container_name: dedsec_redis
+    profiles:
+      - gateway
+      - all
+    volumes:
+      - redis_data:/data
+    networks:
+      - dedsec-net
+
+networks:
+  dedsec-net:
+    driver: bridge
+
+volumes:
+  ollama_models:
+  postgres_data:
+  redis_data:

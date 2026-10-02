@@ -23,6 +23,19 @@
 # misc
 .DS_Store
 *.pem
+*.exe
+*.zip
+*.mp4
+*.gif
+*.png
+*.db
+*.gguf
+models_store/
+dist-native/
+tools/
+rootkey.csv
+SE keys.txt
+*.zip
 
 # debug
 npm-debug.log*

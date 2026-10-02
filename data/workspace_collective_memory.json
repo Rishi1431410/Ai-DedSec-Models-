@@ -1,0 +1,135 @@
+{
+  "version": "2.5.0",
+  "lastScanTimestamp": "2026-09-10T08:46:17.265Z",
+  "scannedConversationsCount": 7,
+  "totalMessagesAnalyzed": 16,
+  "extractedFactsCount": 24,
+  "architectureAndStack": [
+    "Next.js 16 (Turbopack App Router)",
+    "TypeScript & Tailwind CSS v4",
+    "Ollama & Local GGUF Engine",
+    "Supabase & Local JSON Persistence",
+    "Multi-Factor Authentication (TOTP Authenticator)",
+    "Python Pyodide Execution Sandbox",
+    "python",
+    "ollama",
+    "gguf",
+    "sandbox",
+    "totp",
+    "memory"
+  ],
+  "completedWorkAndFeatures": [
+    "Auto Coding Model Selector with live web search and task complexity routing",
+    "MFA setup with QR code, secret key, 6-digit verification pin, and emergency backup codes",
+    "Memory & Canonical Ledger with multi-layer decay scores and contextual RAG",
+    "Local GGUF scanner and Ollama hardware performance telemetry",
+    "Chat \"Hello Dedsec! What are your main cap...\": Hello Dedsec! What are your main capabilities?",
+    "Chat \"Write a clean Python script using as...\": Write a clean Python script using asyncio and httpx to fetch and parse JSON data concurrently.",
+    "Chat \"Write a quick python one-liner\": Write a quick python one-liner"
+  ],
+  "activePreferencesAndRules": [
+    "Python code box: slightly grey-white background (#f4f5f7 in light / #16181d in dark mode) with +2 font size (15px)",
+    "Dynamic theme accent system with #171717 default and selectable color palettes (Blue, Green, Yellow, Pink, Orange, Purple, White)",
+    "Zero-prompt automatic memory extraction across all user turns and model switches",
+    "Type-safe modular architecture with robust error handling and clean UI aesthetics"
+  ],
+  "recentChatTimeline": [
+    {
+      "conversationId": "conv-test-auto-noncode-1789020417407",
+      "title": "Hello Dedsec! What are your main cap...",
+      "messageCount": 6,
+      "lastUpdated": "2026-09-10T06:37:24.395Z",
+      "keyTopics": [
+        "Hello Dedsec! What are your main capabilities?",
+        "In 2 bullet points, summarize what features we worked on in previous workspace chats based on your historical workspace memory.",
+        "In 2 bullet points, summarize what features we worked on in previous workspace chats based on your historical workspace memory."
+      ],
+      "technologies": [
+        "python",
+        "ollama",
+        "gguf",
+        "sandbox",
+        "totp",
+        "memory"
+      ],
+      "summary": "Hello Dedsec! What are your main capabilities?",
+      "keyDecisions": []
+    },
+    {
+      "conversationId": "conv-test-auto-1789020409943",
+      "title": "Write a clean Python script using as...",
+      "messageCount": 2,
+      "lastUpdated": "2026-09-10T06:06:57.317Z",
+      "keyTopics": [
+        "Write a clean Python script using asyncio and httpx to fetch and parse JSON data concurrently."
+      ],
+      "technologies": [
+        "python",
+        "json"
+      ],
+      "summary": "Write a clean Python script using asyncio and httpx to fetch and parse JSON data concurrently.",
+      "keyDecisions": []
+    },
+    {
+      "conversationId": "test-codestral-1789020312761",
+      "title": "Write a quick python one-liner",
+      "messageCount": 2,
+      "lastUpdated": "2026-09-10T06:05:16.200Z",
+      "keyTopics": [
+        "Write a quick python one-liner"
+      ],
+      "technologies": [
+        "python"
+      ],
+      "summary": "Write a quick python one-liner",
+      "keyDecisions": []
+    },
+    {
+      "conversationId": "conv-test-auto-noncode-1789020265689",
+      "title": "Hello Dedsec! What are your main cap...",
+      "messageCount": 2,
+      "lastUpdated": "2026-09-10T06:04:30.679Z",
+      "keyTopics": [
+        "Hello Dedsec! What are your main capabilities?"
+      ],
+      "technologies": [],
+      "summary": "Hello Dedsec! What are your main capabilities?",
+      "keyDecisions": []
+    },
+    {
+      "conversationId": "conv-test-auto-1789020206355",
+      "title": "Write a clean Python script using as...",
+      "messageCount": 2,
+      "lastUpdated": "2026-09-10T06:04:25.371Z",
+      "keyTopics": [
+        "Write a clean Python script using asyncio and httpx to fetch and parse JSON data concurrently."
+      ],
+      "technologies": [
+        "python",
+        "json"
+      ],
+      "summary": "Write a clean Python script using asyncio and httpx to fetch and parse JSON data concurrently.",
+      "keyDecisions": []
+    },
+    {
+      "conversationId": "test-security-edu-1788983223307",
+      "title": "New Conversation",
+      "messageCount": 1,
+      "lastUpdated": "2026-09-09T19:47:06.134Z",
+      "keyTopics": [],
+      "technologies": [],
+      "summary": "New Conversation",
+      "keyDecisions": []
+    },
+    {
+      "conversationId": "test-security-edu-1788983162474",
+      "title": "New Conversation",
+      "messageCount": 1,
+      "lastUpdated": "2026-09-09T19:46:19.090Z",
+      "keyTopics": [],
+      "technologies": [],
+      "summary": "New Conversation",
+      "keyDecisions": []
+    }
+  ]
+}

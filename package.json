@@ -1,25 +1,41 @@
 {
-  "name": "models",
-  "version": "0.1.0",
+  "name": "dedsec-ai-workspace",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --experimental-strip-types tests/run-all-tests.mjs",
+    "package:app": "node scripts/build-native-app.mjs",
+    "db:migrate": "node scripts/migrate-local-to-supabase.mjs",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
   },
   "dependencies": {
+    "@splinetool/react-spline": "^4.1.0",
+    "@splinetool/runtime": "^2.0.63",
+    "@supabase/supabase-js": "^2.116.0",
+    "caniuse-lite": "^1.0.30001810",
+    "clsx": "^2.1.1",
+    "framer-motion": "^13.4.6",
+    "lucide-react": "^1.42.0",
     "next": "16.3.4",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@octokit/rest": "^22.0.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
+    "isomorphic-git": "^1.42.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

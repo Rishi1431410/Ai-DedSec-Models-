@@ -1,0 +1,132 @@
+[
+  {
+    "key": {
+      "id": "vkey_cursor_default",
+      "name": "Cursor IDE Dev Key",
+      "keyPrefix": "sk-dedsec-39f9...6dfb",
+      "allowedModels": [
+        "*"
+      ],
+      "rateLimitRpm": 120,
+      "monthlyBudgetUsd": 50,
+      "currentSpendUsd": 0,
+      "tokenLimit": 500000,
+      "promptTokensUsed": 0,
+      "completionTokensUsed": 0,
+      "totalTokensUsed": 0,
+      "requestCount": 0,
+      "modelUsage": {},
+      "isActive": true,
+      "createdAt": "2026-09-09T04:32:18.657Z",
+      "purpose": "coding",
+      "assignedModelId": "auto",
+      "assignedModelName": "auto"
+    },
+    "hash": "93ac7b680b200254189f972bbf394b5548d0726c8fe75440847c25ae140f017f"
+  },
+  {
+    "key": {
+      "id": "vkey_d9c0e7773b1eb114",
+      "name": "VS Code Roo Code",
+      "keyPrefix": "sk-dedsec-7751...df3c",
+      "allowedModels": [
+        "*"
+      ],
+      "rateLimitRpm": 60,
+      "monthlyBudgetUsd": 50,
+      "currentSpendUsd": 0,
+      "tokenLimit": 250000,
+      "promptTokensUsed": 1,
+      "completionTokensUsed": 178,
+      "totalTokensUsed": 179,
+      "requestCount": 1,
+      "modelUsage": {
+        "local-gguf:Qwen2-VL-2B-Instruct-Q4_K_M.gguf": {
+          "modelId": "local-gguf:Qwen2-VL-2B-Instruct-Q4_K_M.gguf",
+          "promptTokens": 1,
+          "completionTokens": 178,
+          "totalTokens": 179,
+          "requestCount": 1,
+          "lastUsedAt": "2026-09-09T04:33:46.020Z"
+        }
+      },
+      "isActive": true,
+      "createdAt": "2026-09-09T04:33:32.778Z",
+      "lastUsedAt": "2026-09-09T04:33:46.020Z",
+      "purpose": "coding",
+      "assignedModelId": "auto",
+      "assignedModelName": "auto"
+    },
+    "hash": "53d6bf3daf7b13757ef7a0aa03789433daab0dd51923e141924e2ba7c0791a14"
+  },
+  {
+    "key": {
+      "id": "vkey_03879f6327fc6e75",
+      "name": "Cursor Elite Dev Key",
+      "keyPrefix": "sk-dedsec-82a8...dcdc",
+      "purpose": "coding",
+      "assignedModelId": "qwen/qwen3-coder",
+      "assignedModelName": "Qwen: Qwen3 Coder 480B A35B",
+      "allowedModels": [
+        "qwen/qwen3-coder"
+      ],
+      "rateLimitRpm": 60,
+      "monthlyBudgetUsd": 50,
+      "currentSpendUsd": 0,
+      "tokenLimit": 250000,
+      "promptTokensUsed": 92,
+      "completionTokensUsed": 513,
+      "totalTokensUsed": 605,
+      "requestCount": 1,
+      "modelUsage": {
+        "qwen/qwen3-coder": {
+          "modelId": "qwen/qwen3-coder",
+          "promptTokens": 92,
+          "completionTokens": 513,
+          "totalTokens": 605,
+          "requestCount": 1,
+          "lastUsedAt": "2026-09-09T19:46:02.256Z"
+        }
+      },
+      "isActive": true,
+      "createdAt": "2026-09-09T19:45:49.858Z",
+      "lastUsedAt": "2026-09-09T19:46:02.256Z"
+    },
+    "hash": "a5f3c298d84818a27b1d35ebb8638bf4e367091f404f44ffb4af471467dd639a"
+  },
+  {
+    "key": {
+      "id": "vkey_57fad7435dbc7fbc",
+      "name": "Cursor Elite Dev Key",
+      "keyPrefix": "sk-dedsec-c208...c6c9",
+      "purpose": "coding",
+      "assignedModelId": "qwen/qwen3-coder",
+      "assignedModelName": "Qwen: Qwen3 Coder 480B A35B",
+      "allowedModels": [
+        "qwen/qwen3-coder"
+      ],
+      "rateLimitRpm": 60,
+      "monthlyBudgetUsd": 50,
+      "currentSpendUsd": 0,
+      "tokenLimit": 250000,
+      "promptTokensUsed": 92,
+      "completionTokensUsed": 915,
+      "totalTokensUsed": 1007,
+      "requestCount": 1,
+      "modelUsage": {
+        "qwen/qwen3-coder": {
+          "modelId": "qwen/qwen3-coder",
+          "promptTokens": 92,
+          "completionTokens": 915,
+          "totalTokens": 1007,
+          "requestCount": 1,
+          "lastUsedAt": "2026-09-09T19:47:03.287Z"
+        }
+      },
+      "isActive": true,
+      "createdAt": "2026-09-09T19:46:52.179Z",
+      "lastUsedAt": "2026-09-09T19:47:03.287Z"
+    },
+    "hash": "d2dc00fa427e156af20b7d7b0ef9b76f066c2e9e3963591406544931279ac7d5"
+  }
+]

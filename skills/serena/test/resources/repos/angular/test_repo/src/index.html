@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="console-cleaner">
+(function() {
+  if (window.__CONSOLE_CLEANED__) return;
+  window.__CONSOLE_CLEANED__ = true;
+  
+  // Track user interaction for AudioContext unlock
+  window.__USER_INTERACTED__ = false;
+  var unlockEvents = ['click', 'touchstart', 'keydown', 'pointerdown'];
+  function onUserGesture() {
+    window.__USER_INTERACTED__ = true;
+    unlockEvents.forEach(function(e) { window.removeEventListener(e, onUserGesture, true); });
+    if (window.Howler && window.Howler.ctx && window.Howler.ctx.state === 'suspended') {
+      try { window.Howler.ctx.resume(); } catch(e) {}
+    }
+  }
+  unlockEvents.forEach(function(e) { window.addEventListener(e, onUserGesture, { capture: true, passive: true }); });
+
+  // Dummy analytics and Typekit stub to eliminate network calls
+  window.gtag = window.gtag || function() {};
+  window.ga = window.ga || function() {};
+  window.dataLayer = window.dataLayer || [];
+  window.Typekit = window.Typekit || { load: function() {} };
+
+  // Intercept and sanitize console logs
+  var origWarn = console.warn;
+  var origError = console.error;
+  var origLog = console.log;
+
+  console.warn = function() {
+    var msg = arguments[0] ? String(arguments[0]) : '';
+    if (msg.includes('AudioContext was not allowed') || 
+        msg.includes('Audio pool exhausted') || 
+        msg.includes('SwupA11yPlugin') ||
+        msg.includes('animationSelector') ||
+        msg.includes('Neither window.gtag') ||
+        msg.includes('Container with id') ||
+        msg.includes('SplitText called before fonts loaded') ||
+        msg.includes('ServiceTitleController') ||
+        msg.includes('ServiceIndicatorController')) { return; }
+    origWarn.apply(console, arguments);
+  };
+
+  console.error = function() {
+    var msg = arguments[0] ? String(arguments[0]) : '';
+    if (msg.includes('p.typekit.net') || 
+        msg.includes('ukr2yqt.js') || 
+        msg.includes('GL_INVALID_FRAMEBUFFER_OPERATION') ||
+        msg.includes('ERR_BLOCKED_BY_CLIENT')) { return; }
+    origError.apply(console, arguments);
+  };
+
+  console.log = function() {
+    var msg = arguments[0] ? String(arguments[0]) : '';
+    if (msg.includes('ServiceTitleController') || msg.includes('ServiceIndicatorController') || msg.includes('[swup]')) { return; }
+    origLog.apply(console, arguments);
+  };
+})();
+</script>
+    <meta charset="UTF-8">
+    <title>Serena Angular Test</title>
+
+<style id="slotbutton-global-style">
+.SlotButton__button {
+  position: relative !important;
+  display: inline-block !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 9999px !important;
+  padding: 8px 22px !important;
+  transition: background-color .3s cubic-bezier(.25,.46,.45,.94), border-color .3s cubic-bezier(.25,.46,.45,.94) !important;
+}
+.SlotButton__button:hover {
+  background-color: #fff !important;
+  color: #000 !important;
+}
+.SlotButton__button:hover .SlotButton__text_wrapper {
+  transform: translateY(-100%) !important;
+}
+.SlotButton__button:hover .SlotButton__text_hover {
+  opacity: 1 !important;
+}
+.SlotButton__button:hover .SlotButton__text {
+  opacity: 0 !important;
+}
+.SlotButton__text_wrapper {
+  position: relative !important;
+  display: block !important;
+  transition: transform .3s cubic-bezier(.25,.46,.45,.94) !important;
+}
+.SlotButton__text {
+  display: block !important;
+  color: inherit !important;
+  transition: color .3s cubic-bezier(.25,.46,.45,.94), opacity .3s cubic-bezier(.25,.46,.45,.94) !important;
+}
+.SlotButton__text_hover {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  width: 100% !important;
+  display: block !important;
+  color: #000 !important;
+  opacity: 0 !important;
+  transition: opacity .3s cubic-bezier(.25,.46,.45,.94) !important;
+}
+</style>
+
+</head>
+<body>
+    <app-root></app-root>
+<script src="/tactical_audio.js"></script>
+</body>
+</html>
