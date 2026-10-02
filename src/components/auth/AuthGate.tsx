@@ -74,6 +74,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
         throw new Error(data.error || 'Authentication failed');
       }
 
+      if (data.token && typeof window !== 'undefined') {
+        localStorage.setItem('dedsec_token', data.token);
+      }
+
       onLoginSuccess(data.user);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Authentication failed');

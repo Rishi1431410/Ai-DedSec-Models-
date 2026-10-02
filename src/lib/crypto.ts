@@ -59,3 +59,40 @@ export function maskSecret(secret: string): string {
   const suffix = secret.slice(-4);
   return `${prefix}...${suffix}`;
 }
+
+export interface SessionTokenPayload {
+  userId: string;
+  userEmail: string;
+  role: string;
+  iat: number;
+  exp: number;
+}
+
+/**
+ * Creates an encrypted, tamper-proof session token for serverless longevity across reboots.
+ */
+export function createSessionToken(payload: SessionTokenPayload): string {
+  const data = JSON.stringify(payload);
+  const encrypted = encryptSecret(data);
+  return Buffer.from(encrypted, 'utf8').toString('base64url');
+}
+
+/**
+ * Verifies and unpacks an encrypted session token.
+ */
+export function verifySessionToken(token: string): SessionTokenPayload | null {
+  if (!token) return null;
+  try {
+    const rawEncrypted = Buffer.from(token, 'base64url').toString('utf8');
+    const decrypted = decryptSecret(rawEncrypted);
+    if (!decrypted) return null;
+    const payload = JSON.parse(decrypted) as SessionTokenPayload;
+    if (payload.exp && Date.now() > payload.exp) {
+      return null; // Expired
+    }
+    return payload;
+  } catch {
+    return null;
+  }
+}
+

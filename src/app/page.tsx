@@ -301,12 +301,30 @@ export default function WorkspacePage() {
   useEffect(() => {
     const checkAuthAndInit = async () => {
       try {
-        // 1. Check local session cookie first
-        const res = await fetch('/api/auth/session');
+        // 1. Check local session cookie and fallback to stored Bearer token
+        const headers: Record<string, string> = {};
+        if (typeof window !== 'undefined') {
+          const storedToken = localStorage.getItem('dedsec_token');
+          if (storedToken) {
+            headers['Authorization'] = `Bearer ${storedToken}`;
+          }
+        }
+
+        const res = await fetch('/api/auth/session', { headers });
         const data = await res.json();
         
         if (data.authenticated && data.user) {
           setCurrentUser(data.user);
+          // Restore user's preferred view (defaulting to app)
+          const savedView = typeof window !== 'undefined' ? localStorage.getItem('dedsec_preferred_view') : null;
+          if (savedView === 'landing') {
+            setPageMode('landing');
+          } else {
+            setPageMode('app');
+            if (typeof window !== 'undefined') {
+              localStorage.setItem('dedsec_preferred_view', 'app');
+            }
+          }
           await initApp();
         } else {
           // 2. Check if returning from a Supabase Google OAuth redirect
@@ -329,7 +347,14 @@ export default function WorkspacePage() {
               });
               const oauthData = await oauthRes.json();
               if (oauthData.success && oauthData.user) {
+                if (oauthData.token && typeof window !== 'undefined') {
+                  localStorage.setItem('dedsec_token', oauthData.token);
+                }
                 setCurrentUser(oauthData.user);
+                setPageMode('app');
+                if (typeof window !== 'undefined') {
+                  localStorage.setItem('dedsec_preferred_view', 'app');
+                }
                 await initApp();
                 return;
               }

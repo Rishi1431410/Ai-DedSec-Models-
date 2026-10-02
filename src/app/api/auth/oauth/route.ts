@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db, hashPassword } from '@/lib/storage';
 import { AuthService } from '@/lib/auth/auth-service';
 import { UserAccount, AuthSession } from '@/lib/types';
+import { createSessionToken } from '@/lib/crypto';
 import crypto from 'crypto';
 
 export async function POST(req: NextRequest) {
@@ -68,8 +69,14 @@ export async function POST(req: NextRequest) {
     }
 
     // Create session token (valid for 30 days)
-    const token = crypto.randomBytes(32).toString('hex');
     const now = new Date();
+    const token = createSessionToken({
+      userId: user.id,
+      userEmail: user.email,
+      role: user.role,
+      iat: now.getTime(),
+      exp: now.getTime() + 30 * 24 * 60 * 60 * 1000
+    });
     const expiresAt = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
 
     const session: AuthSession = {

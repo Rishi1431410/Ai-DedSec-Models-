@@ -8,6 +8,7 @@
 import crypto from 'crypto';
 import { db, hashPassword, verifyPassword } from '../storage';
 import { UserAccount, UserPublicProfile, AuthSession, UserRole, SystemFeatureFlags } from '../types';
+import { createSessionToken, verifySessionToken } from '../crypto';
 
 export class AuthService {
   /**
@@ -58,7 +59,13 @@ export class AuthService {
     db.addOrUpdateUser(user);
 
     // Create session (valid for 30 days)
-    const token = crypto.randomBytes(32).toString('hex');
+    const token = createSessionToken({
+      userId: user.id,
+      userEmail: user.email,
+      role: user.role,
+      iat: now.getTime(),
+      exp: now.getTime() + 30 * 24 * 60 * 60 * 1000
+    });
     const expiresAt = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
 
     const session: AuthSession = {
@@ -151,6 +158,9 @@ export class AuthService {
   /**
    * Validate a session token and return the current user profile.
    */
+  /**
+   * Validate a session token and return the current user profile.
+   */
   public static async verifySession(
     token?: string
   ): Promise<{ authenticated: boolean; user?: UserPublicProfile; session?: AuthSession }> {
@@ -158,22 +168,44 @@ export class AuthService {
       return { authenticated: false };
     }
 
+    // 1. Try in-memory / stateful session first
     const session = db.getSession(token);
-    if (!session) {
-      return { authenticated: false };
+    if (session) {
+      const user = db.getUserById(session.userId);
+      if (user && user.status !== 'suspended') {
+        return {
+          authenticated: true,
+          user: this.toPublicProfile(user),
+          session
+        };
+      }
     }
 
-    const user = db.getUserById(session.userId);
-    if (!user || user.status === 'suspended') {
-      db.deleteSession(token);
-      return { authenticated: false };
+    // 2. Fallback: Verify stateless encrypted token (vital for serverless cold-starts & container recycles)
+    const payload = verifySessionToken(token);
+    if (payload && payload.userId) {
+      // Find user by ID or email
+      let user = db.getUserById(payload.userId) || db.getUserByEmail(payload.userEmail);
+      if (user && user.status !== 'suspended') {
+        const restoredSession: AuthSession = {
+          token,
+          userId: user.id,
+          userEmail: user.email,
+          role: user.role,
+          createdAt: new Date(payload.iat || Date.now()).toISOString(),
+          expiresAt: new Date(payload.exp || Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
+        };
+        // Re-cache session in local memory
+        db.saveSession(restoredSession);
+        return {
+          authenticated: true,
+          user: this.toPublicProfile(user),
+          session: restoredSession
+        };
+      }
     }
 
-    return {
-      authenticated: true,
-      user: this.toPublicProfile(user),
-      session
-    };
+    return { authenticated: false };
   }
 
   /**
