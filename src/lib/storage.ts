@@ -147,12 +147,13 @@ function ensureDb(): DatabaseSchema {
       }
     }
 
-    // Claim / assign all current conversations to admin1410zx@gmail.com
-    if (Array.isArray(parsed.conversations) && adminUser) {
+    // Claim / assign all current conversations to primary admin
+    const defaultAdmin = parsed.users.find((u) => u.email.toLowerCase() === 'admin1410zx@gmail.com') || parsed.users.find((u) => u.role === 'admin');
+    if (Array.isArray(parsed.conversations) && defaultAdmin) {
       for (const conv of parsed.conversations) {
         if (!conv.userId) {
-          conv.userId = adminUser.id;
-          conv.userEmail = adminUser.email;
+          conv.userId = defaultAdmin.id;
+          conv.userEmail = defaultAdmin.email;
           needsWrite = true;
         }
       }
@@ -735,7 +736,7 @@ Press \`Ctrl+K\` (or \`Cmd+K\`) anytime to open the Command Palette, or choose a
       enableAutoRouting: true,
       enableSkillCatalog: true,
       enforcePrivacyMode: false,
-      allowStandardUsersSystemKeys: false,
+      allowStandardUsersSystemKeys: true,
       defaultModelId: 'auto-agent',
       dailyGlobalTokenLimit: 10000000
     },

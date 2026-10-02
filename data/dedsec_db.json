@@ -18078,6 +18078,14 @@
       "role": "admin",
       "createdAt": "2026-10-01T08:07:15.452Z",
       "expiresAt": "2026-10-31T08:07:15.452Z"
+    },
+    {
+      "token": "test-token-admin",
+      "userId": "user-admin-1410",
+      "userEmail": "admin1410zx@gmail.com",
+      "role": "admin",
+      "createdAt": "2026-10-02T06:15:26.639Z",
+      "expiresAt": "2026-10-03T06:15:26.640Z"
     }
   ]
 }

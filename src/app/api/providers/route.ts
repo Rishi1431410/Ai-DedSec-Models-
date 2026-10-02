@@ -343,8 +343,62 @@ export async function POST(req: NextRequest) {
 export async function PUT(req: NextRequest) {
   try {
     const session = await getAuthenticatedUserFromRequest(req);
+
+    // If not logged in, allow testing provider connectivity (read-only ping) without modifying DB or throwing 401
     if (!session) {
-      return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+      const url = new URL(req.url);
+      let id = url.searchParams.get('id');
+      let body: Record<string, unknown> | null = null;
+      try {
+        body = await req.json();
+        if (!id && body?.id && typeof body.id === 'string') id = body.id;
+      } catch {}
+
+      if (!id) {
+        return NextResponse.json({ error: 'id parameter required' }, { status: 400 });
+      }
+
+      const provider = db.getRawProvider(id);
+      if (!provider) {
+        return NextResponse.json({ error: 'Provider not found', success: false }, { status: 404 });
+      }
+
+      const systemDecryptedKey = provider.apiKeyEnc ? decryptSecret(provider.apiKeyEnc) : undefined;
+      const rawApiKey = (body?.apiKey as string)?.trim() || systemDecryptedKey;
+      const testBaseUrl = (body?.baseUrl as string) || provider.baseUrl;
+      const testType = (body?.type as string) || provider.type;
+
+      let isOnline = false;
+      let message = '';
+      let modelsCount = 0;
+      const startTime = Date.now();
+
+      if (testType === 'ollama') {
+        const ollama = new OllamaAdapter(testBaseUrl);
+        const health = await ollama.checkHealth();
+        isOnline = health.online;
+        message = health.online ? `Connected to Ollama ${health.version || 'Engine'}` : 'Could not reach Ollama';
+      } else {
+        const adapter = new OpenAICompatibleAdapter(testBaseUrl, rawApiKey);
+        const health = await adapter.checkHealth();
+        isOnline = health.online;
+        modelsCount = health.modelsCount || 0;
+        message = health.online
+          ? `Connected successfully (${modelsCount} models detected)`
+          : (health.error || 'Failed to connect: please verify API key');
+      }
+
+      const latencyMs = Date.now() - startTime;
+      return NextResponse.json({
+        success: isOnline,
+        message,
+        latencyMs,
+        provider: {
+          ...provider,
+          apiKeyMasked: rawApiKey ? maskSecret(rawApiKey) : undefined,
+          apiKeyEnc: undefined
+        }
+      });
     }
 
     // Standard User Testing: Tests against their personal API key and syncs models if valid

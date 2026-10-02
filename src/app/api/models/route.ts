@@ -6,44 +6,62 @@ import { LlamafileAdapter } from '@/lib/providers/llamafile';
 import { getAuthenticatedUserFromRequest } from '@/lib/auth/auth-service';
 
 export async function GET(req: NextRequest) {
-  const session = await getAuthenticatedUserFromRequest(req);
-  const isAdmin = session?.role === 'admin';
-  const userId = session?.userId;
+  try {
+    const session = await getAuthenticatedUserFromRequest(req);
+    const isAdmin = session?.role === 'admin';
+    const userId = session?.userId;
 
-  // 1. Scan local GGUF models in ./models_store
-  scanLocalModelsStore();
-
-  const providers = db.getProviders();
-  const rawProviders = providers.map((p) => db.getRawProvider(p.id));
-
-  // 2. Check Ollama live status
-  const ollama = new OllamaAdapter();
-  const health = await ollama.checkHealth();
-
-  if (health.online) {
-    const liveTags = await ollama.listModels();
-    for (const tag of liveTags) {
-      const existing = db.getModels().find((m) => m.id === tag.name && !m.userId);
-      if (!existing) {
-        db.addOrUpdateModel({
-          id: tag.name,
-          providerId: 'prov-ollama',
-          name: tag.name,
-          displayName: tag.name,
-          isLocal: true,
-          contextLength: 32768,
-          parameters: tag.details?.parameter_size || 'Unknown',
-          quantization: tag.details?.quantization_level || 'Q4_K_M',
-          tags: ['local', 'ollama-installed', 'ready'],
-          isLoaded: true
-        });
-      }
+    // 1. Scan local GGUF models in ./models_store (safe on serverless/read-only envs)
+    try {
+      scanLocalModelsStore();
+    } catch (e) {
+      // Ignore filesystem errors on read-only serverless environments like Vercel
     }
-  }
 
-  // 3. Compute model availability & capabilities strictly based on authenticated user's scope
-  const hasLlamafile = Boolean(LlamafileAdapter.getBinaryPath());
-  const llamafileHealth = await LlamafileAdapter.checkHealth();
+    const providers = db.getProviders();
+    const rawProviders = providers.map((p) => db.getRawProvider(p.id));
+
+    // 2. Check Ollama live status safely
+    let ollamaOnline = false;
+    try {
+      const ollama = new OllamaAdapter();
+      const health = await ollama.checkHealth();
+      ollamaOnline = Boolean(health.online);
+
+      if (health.online) {
+        const liveTags = await ollama.listModels().catch(() => []);
+        for (const tag of liveTags) {
+          const existing = db.getModels().find((m) => m.id === tag.name && !m.userId);
+          if (!existing) {
+            db.addOrUpdateModel({
+              id: tag.name,
+              providerId: 'prov-ollama',
+              name: tag.name,
+              displayName: tag.name,
+              isLocal: true,
+              contextLength: 32768,
+              parameters: tag.details?.parameter_size || 'Unknown',
+              quantization: tag.details?.quantization_level || 'Q4_K_M',
+              tags: ['local', 'ollama-installed', 'ready'],
+              isLoaded: true
+            });
+          }
+        }
+      }
+    } catch (e) {
+      // Ollama not reachable
+    }
+
+    // 3. Compute model availability & capabilities strictly based on authenticated user's scope
+    let hasLlamafile = false;
+    let llamafileOnline = false;
+    try {
+      hasLlamafile = Boolean(LlamafileAdapter.getBinaryPath());
+      const llamafileHealth = await LlamafileAdapter.checkHealth();
+      llamafileOnline = Boolean(llamafileHealth.online);
+    } catch (e) {
+      // Llamafile not available
+    }
 
   const allDbModels = db.getModels();
   const user = userId ? db.getUserById(userId) : null;
@@ -79,12 +97,12 @@ export async function GET(req: NextRequest) {
 
     if (model.id.startsWith('local-gguf:') || model.providerId === 'prov-llamacpp') {
       // Local llamafile / gguf
-      if (llamafileHealth.online || hasLlamafile) {
+      if (llamafileOnline || hasLlamafile) {
         isAvailable = true;
-        availabilityReason = llamafileHealth.online ? 'Online (llamafile:8080)' : 'llamafile Available';
+        availabilityReason = llamafileOnline ? 'Online (llamafile:8080)' : 'llamafile Available';
       }
     } else if (model.providerId === 'prov-ollama') {
-      if (health.online) {
+      if (ollamaOnline) {
         isAvailable = true;
         availabilityReason = 'Online (Ollama)';
       }
@@ -215,10 +233,43 @@ export async function GET(req: NextRequest) {
     models: allResultModels,
     availableCount: allResultModels.length,
     totalCount: allResultModels.length,
-    ollamaOnline: health.online,
-    llamafileOnline: llamafileHealth.online,
+    ollamaOnline,
+    llamafileOnline,
     hasLlamafile
   });
+  } catch (err: unknown) {
+    console.error('Error in /api/models GET:', err);
+    // Safe resilient fallback returning auto-agent and any raw DB models
+    const fallbackAuto = {
+      id: 'auto-agent',
+      providerId: 'auto',
+      providerName: 'Auto Intelligent Agent',
+      name: 'auto-agent',
+      displayName: '⚡ Auto (Intelligent Task Analysis & Web Benchmark Router)',
+      isLocal: false,
+      isAuto: true,
+      contextLength: 1048576,
+      parameters: 'Dynamic Task Analysis & Benchmark Router',
+      tags: ['auto', 'agent', 'smart-routing', 'code', 'vision', 'reasoning'],
+      description: 'Intelligently analyzes your task and routes to the best available model.',
+      isAvailable: true,
+      availabilityReason: 'Active (Dynamic Multi-Model Agent)',
+      isFree: true,
+      supportsVision: true,
+      isReasoning: true,
+      isCode: true,
+      isFast: true,
+      isLongContext: true
+    };
+    return NextResponse.json({
+      models: [fallbackAuto],
+      availableCount: 1,
+      totalCount: 1,
+      ollamaOnline: false,
+      llamafileOnline: false,
+      hasLlamafile: false
+    });
+  }
 }
 
 export async function POST(req: NextRequest) {
